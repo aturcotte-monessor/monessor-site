@@ -3,7 +3,7 @@ title: "Ligne directrice E-23 du BSIF : recenser tous les modèles, gouverner se
 excerpt: "Dès le 1er mai 2027, E-23 vise tous les modèles, IA comprise, dans toutes les institutions fédérales. Le défi se joue d'abord dans l'inventaire."
 pubDate: 2026-12-08
 author: "Alex Turcotte"
-readTime: "5 min"
+readTime: "6 min"
 lang: "fr"
 translationKey: "osfi-e23-model-risk"
 segment: "sf"
@@ -17,8 +17,8 @@ faq:
     answer: "Non, la ligne directrice E-23 demande de recenser tous les modèles, puis de leur attribuer une cote de risque qui détermine la rigueur de leur gouvernance. Seuls les modèles dont le risque inhérent est jugé non négligeable entrent dans l'inventaire et sont soumis à la gouvernance de tout leur cycle de vie. Une catégorie de risque négligeable peut exempter un modèle de cette gouvernance, à condition que l'exemption soit approuvée et suivie selon un processus rigoureux."
   - question: "La ligne directrice E-23 exige-t-elle un comité d'approbation des modèles?"
     answer: "La ligne directrice E-23 définit l'approbateur de modèle comme une entité, une personne ou un comité habilité à approuver l'utilisation d'un modèle. Elle n'impose donc pas un comité pour chaque modèle. Elle exige plutôt que le niveau de responsabilité requis pour approuver un modèle soit fixé selon sa cote de risque."
-  - question: "Comment une institution financière devrait-elle se préparer à la ligne directrice E-23 d'ici mai 2027?"
-    answer: "La préparation commence par le recensement des modèles en usage dans toute l'institution, y compris les chiffriers, les règles d'affaires et les outils d'intelligence artificielle de fournisseurs. Viennent ensuite une démarche de cotation du risque fondée sur des critères mesurables, puis des exigences de validation, d'approbation et de suivi proportionnées à chaque cote. Le cadre de gestion du risque de modélisation doit être consigné par écrit et rattaché au cadre de gouvernance de l'institution."
+  - question: "Quels contrôles le BSIF attend-il pour les agents d'IA?"
+    answer: "Dans son bulletin de juillet 2026 sur l'intelligence artificielle générative et agentive, le BSIF décrit de saines pratiques rattachées aux lignes directrices B-13, E-21 et B-10. Il propose notamment d'attribuer aux agents des identités non humaines uniques, d'appliquer le droit d'accès minimal, de restreindre les outils au moyen de listes d'autorisations, d'imposer des points d'approbation pour les actions à incidence élevée et de consigner l'activité des agents. La ligne directrice E-23 compte pour sa part le degré d'autonomie parmi les facteurs de la cote de risque d'un modèle."
 ---
 
 Le 1er mai 2027, la ligne directrice E-23 du BSIF, Gestion du risque de modélisation, s'appliquera à toutes les institutions financières fédérales. Sa définition d'un modèle englobe les méthodes d'intelligence artificielle et d'apprentissage automatique, mais aussi toute méthode « fondée sur un jugement » qui transforme des données en résultats ([BSIF, 2025](https://www.osfi-bsif.gc.ca/fr/consignes/repertoire-consignes/ligne-directrice-e-23-gestion-du-risque-modelisation-2027)).
@@ -39,7 +39,7 @@ La définition tient en une phrase : un modèle applique des techniques statisti
 
 Cette définition couvre beaucoup plus que les modèles de crédit. Un chiffrier de tarification qui applique des hypothèses de perte, des règles de détection de la fraude, un outil de tri des réclamations ou un assistant d'IA générative qui rédige des résumés pour les conseillers peuvent tous y répondre. En outre, la ligne directrice exige de recenser les modèles « de fournisseurs et de tiers ». Un modèle d'IA intégré à un logiciel acheté reste donc un modèle de l'institution, et sa gestion relève aussi de la ligne directrice B-10, Gestion du risque lié aux tiers.
 
-**[À VALIDER : constat de terrain sur l'IA générative. Par exemple, des employés qui utilisent des outils d'IA hors de tout encadrement, et la réaction de l'organisation.]**
+Dresser la liste est la partie facile. La tenir à jour l'est beaucoup moins, parce que les équipes d'affaires activent elles-mêmes des fonctions d'IA dans les logiciels de leurs fournisseurs, souvent sans que la gestion des risques le sache. Le BSIF en tient compte : dans son bulletin de juillet 2026 sur l'IA générative et agentive, il invite les institutions à obliger leurs tiers à déclarer s'ils utilisent l'IA dans la prestation de leurs services, et à quelles fins ([BSIF, 2026](https://www.osfi-bsif.gc.ca/fr/risques/gestion-du-risque-lie-technologies-du-cyberrisque/page-bulletin-sur-risque-lie-technologies/intelligence-artificielle-generative-agentive-repercussions-sur-technologie-cybersecurite-resilience)).
 
 ## Recenser tous les modèles, gouverner selon le risque
 
@@ -60,22 +60,30 @@ Troisièmement, la cote dicte la rigueur de la gouvernance (principe 2.3) :
 
 **Le travail le plus lourd d'E-23 se situe donc en amont de la validation : savoir quels modèles existent, et lesquels méritent qu'on les gouverne de près.** Une institution qui valide avec soin ses modèles connus, mais ignore ceux qu'elle n'a jamais appelés ainsi, n'aura pas répondu à la ligne directrice.
 
+## IA agentive : une partie des contrôles se trouve dans le contrat
+
+L'IA agentive pousse la logique d'E-23 un cran plus loin. La ligne directrice compte déjà le degré d'autonomie parmi les facteurs de la cote de risque, et elle exige des processus pour gérer la prise de décision autonome, le reparamétrage autonome et la dérive des modèles (principe 3.6). Le bulletin de juillet 2026 précise les contrôles technologiques attendus des agents : des identités non humaines uniques, le droit d'accès minimal, des listes d'outils autorisés, des points d'approbation pour les actions à incidence élevée et la journalisation de leur activité.
+
+Or, lorsque l'agent fonctionne sur la plateforme d'un fournisseur, plusieurs de ces contrôles ne relèvent pas de l'institution. Les journaux, la capacité d'arrêter l'agent et ses niveaux d'autorisation se trouvent chez le fournisseur, et l'institution n'y a accès que si le contrat le prévoit. **Une partie de la gouvernance des agents se négocie donc à l'achat, dans les clauses du contrat, conformément à la ligne directrice B-10.**
+
+Cette dépendance a un prix. Plus la plateforme d'un fournisseur fournit de contrôles, plus il devient difficile de la quitter. Le bulletin demande d'ailleurs aux institutions d'évaluer la transférabilité et la substituabilité de leurs services d'IA, et de signaler les risques de concentration importants à la haute direction.
+
 ## Le risque d'en faire un nouveau comité
 
 Il serait malhonnête de passer sous silence la réaction la plus probable. Devant une définition aussi large, une institution peut être tentée de soumettre chaque chiffrier et chaque outil d'IA au même comité d'approbation, par prudence. Le résultat est prévisible : une file d'attente, puis des équipes qui contournent le processus, si bien que des modèles échappent d'autant plus à l'inventaire.
 
 La ligne directrice ne demande pas cela. Elle définit l'approbateur comme une entité, une personne ou un comité, et elle exige que le niveau de responsabilité requis pour approuver un modèle soit fixé selon sa cote de risque. Elle demande aussi des politiques, procédures et mécanismes de contrôle « rigoureux et souples », proportionnés au risque. Elle permet même une catégorie de risque négligeable qui exempte un modèle de la gouvernance de son cycle de vie, à condition que l'exemption soit approuvée et suivie.
 
-Les travaux sur la gouvernance des changements technologiques vont dans le même sens : les approbations lourdes ralentissent la livraison sans réduire les échecs, comme je l'ai montré dans un [article précédent](/fr/perspectives/article-02-governance-illusion-of-control-fr/). Quoi qu'il en soit, **E-23 récompense la qualité du triage bien plus que le nombre de signatures.**
+Un domaine voisin offre une mise en garde utile. Dans la gestion des changements technologiques, les approbations lourdes ralentissent la livraison sans réduire les échecs, comme je l'ai montré dans un [article précédent](/fr/perspectives/article-02-governance-illusion-of-control-fr/). Quoi qu'il en soit, **E-23 récompense la qualité du triage bien plus que le nombre de signatures.**
 
 ## Par où commencer d'ici mai 2027
 
 Il reste moins de cinq mois. Quatre gestes peuvent être faits dès maintenant :
 
+- Vérifier combien de modèles en production ont aujourd'hui un responsable nommé et une cote de risque.
 - Demander à chaque secteur d'activité la liste des outils qui transforment des données en décisions ou en recommandations, y compris les chiffriers et les outils d'IA de fournisseurs.
 - Définir les critères du triage : ce qui fait qu'un outil est un modèle, et ce qui rend son risque non négligeable.
-- Rattacher les modèles de fournisseurs aux contrats et au registre prévus par la ligne directrice B-10.
-- Fixer, pour chaque niveau de cote, qui approuve, qui valide et à quelle fréquence.
+- Rattacher les modèles de fournisseurs aux ententes avec des tiers encadrées par la ligne directrice B-10, y compris les clauses sur l'accès aux journaux et l'arrêt des agents.
 
 Cet article ne prétend pas établir le niveau de préparation d'une institution en particulier. La réponse dépend de son inventaire actuel, de son cadre de gouvernance et de la place qu'y occupe déjà l'intelligence artificielle. Une [revue de gouvernance TI](/fr/services/finance-reglementee/) sert à établir ce portrait.
 
