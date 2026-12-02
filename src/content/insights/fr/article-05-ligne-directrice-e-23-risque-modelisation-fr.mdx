@@ -10,7 +10,7 @@ segment: "sf"
 tags: ["BSIF", "Ligne directrice E-23", "Gestion du risque de modélisation", "Gouvernance de l'IA", "Services financiers", "Gouvernance TI"]
 faq:
   - question: "Une institution financière québécoise est-elle visée par la ligne directrice E-23 du BSIF?"
-    answer: "La ligne directrice E-23 du BSIF, Gestion du risque de modélisation, vise les institutions financières fédérales et entre en vigueur le 1er mai 2027. Les assureurs autorisés au Québec, les coopératives de services financiers, les sociétés de fiducie et les institutions de dépôts autorisées relèvent plutôt de l'Autorité des marchés financiers. L'AMF a publié en mars 2026 une ligne directrice sur l'utilisation de l'intelligence artificielle qui prend effet le même jour, et qui s'appuie sur sa ligne directrice sur la gestion du risque de modèle de juin 2025."
+    answer: "La ligne directrice E-23 du BSIF, Gestion du risque de modélisation, vise les institutions financières fédérales et entre en vigueur le 1er mai 2027. Les assureurs, les coopératives de services financiers, les sociétés de fiducie et les institutions de dépôts constitués au Québec relèvent plutôt de l'Autorité des marchés financiers. L'AMF a publié en mars 2026 une ligne directrice sur l'utilisation de l'intelligence artificielle qui prend effet le même jour, et qui s'appuie sur sa ligne directrice sur la gestion du risque de modèle de juin 2025."
   - question: "Un outil d'intelligence artificielle est-il un modèle au sens de la ligne directrice E-23?"
     answer: "Oui, la ligne directrice E-23 inclut expressément les méthodes d'intelligence artificielle et d'apprentissage automatique dans sa définition d'un modèle. Est un modèle toute application de techniques statistiques ou d'hypothèses théoriques, empiriques ou fondées sur un jugement qui traite des données en entrée pour générer des résultats. Les modèles fournis par des tiers, y compris ceux qui sont intégrés à un logiciel acheté, doivent aussi être recensés."
   - question: "Tous les modèles doivent-ils être validés selon la ligne directrice E-23?"
@@ -35,11 +35,11 @@ La version de 2027 en change la portée. D'une part, elle s'applique à l'ensemb
 
 ## Au Québec, l'AMF fixe la même échéance pour l'IA
 
-Les assureurs autorisés au Québec, les coopératives de services financiers, les sociétés de fiducie et les institutions de dépôts autorisées relèvent de l'Autorité des marchés financiers plutôt que du BSIF. Or, l'AMF a publié en mars 2026 sa *Ligne directrice sur l'utilisation de l'intelligence artificielle*, qui prend effet le même jour qu'E-23, le 1er mai 2027 ([AMF, 2026](https://lautorite.qc.ca/fileadmin/lautorite/reglementation/lignes-directrices-assurance/LD-utilisation-intelligence-artificielle_fr.pdf)). Elle s'ajoute à sa *Ligne directrice sur la gestion du risque de modèle* de juin 2025, sur laquelle elle s'appuie.
+Les assureurs, les coopératives de services financiers, les sociétés de fiducie et les institutions de dépôts constitués au Québec relèvent de l'Autorité des marchés financiers plutôt que du BSIF. Or, l'AMF a publié en mars 2026 sa *Ligne directrice sur l'utilisation de l'intelligence artificielle*, qui prend effet le même jour qu'E-23, le 1er mai 2027 ([AMF, 2026](https://lautorite.qc.ca/fileadmin/lautorite/reglementation/lignes-directrices-assurance/LD-utilisation-intelligence-artificielle_fr.pdf)). Elle s'ajoute à sa *Ligne directrice sur la gestion du risque de modèle* de juin 2025, sur laquelle elle s'appuie.
 
 Les deux régimes se ressemblent. Chacun demande de recenser régulièrement tous les modèles, de consigner dans un répertoire centralisé ceux dont le risque est jugé non négligeable et d'attribuer une cote de risque qui module les exigences. L'AMF y ajoute des attentes propres à l'IA : un membre de la haute direction imputable pour l'ensemble des systèmes d'IA de l'institution, et des attentes de traitement équitable des clients, notamment en matière de biais, de discrimination et de communication au client.
 
-Un groupe financier qui exploite à la fois une entité de compétence fédérale et une entité québécoise devra donc répondre à deux définitions : celle d'un modèle au sens d'E-23, et celle d'un système d'intelligence artificielle au sens de l'AMF, reprise de l'OCDE. **Un seul inventaire conçu pour répondre aux deux coûte nettement moins cher que deux exercices menés en parallèle.**
+Un groupe financier qui exploite à la fois une entité de compétence fédérale et une entité québécoise devra donc répondre à deux définitions : celle d'un modèle au sens d'E-23, et celle d'un système d'intelligence artificielle au sens de l'AMF, reprise de l'OCDE. **Un seul inventaire conçu pour répondre aux deux évite de faire deux fois le même travail.**
 
 ## Ce qu'E-23 considère comme un modèle
 
@@ -61,10 +61,12 @@ Troisièmement, la cote dicte la rigueur de la gouvernance (principe 2.3) :
 
 | La cote de risque détermine | Modèle à risque faible | Modèle à risque élevé |
 | --- | --- | --- |
-| Validation | Moins fréquente, portée réduite | Plus fréquente, plus approfondie, indépendante du développement |
+| Validation | Moins fréquente, portée réduite | Plus fréquente, plus approfondie |
 | Documentation | Allégée | Complète |
 | Approbation | Niveau de responsabilité moins élevé | Niveau de responsabilité plus élevé |
 | Suivi | Moins fréquent | Plus fréquent, avec seuils et plans de contingence |
+
+Dans tous les cas, la revue d'un modèle reste indépendante de son développement (principe 3.4). La cote en module l'étendue et la fréquence.
 
 **Le travail le plus lourd d'E-23 se situe donc en amont de la validation : savoir quels modèles existent, et lesquels méritent qu'on les gouverne de près.** Une institution qui valide avec soin ses modèles connus, mais ignore ceux qu'elle n'a jamais appelés ainsi, n'aura pas répondu à la ligne directrice.
 
@@ -82,11 +84,11 @@ Il serait malhonnête de passer sous silence la réaction la plus probable. Deva
 
 La ligne directrice ne demande pas cela. Elle définit l'approbateur comme une entité, une personne ou un comité, et elle exige que le niveau de responsabilité requis pour approuver un modèle soit fixé selon sa cote de risque. Elle demande aussi des politiques, procédures et mécanismes de contrôle « rigoureux et souples », proportionnés au risque. Elle permet même une catégorie de risque négligeable qui exempte un modèle de la gouvernance de son cycle de vie, à condition que l'exemption soit approuvée et suivie.
 
-Un domaine voisin offre une mise en garde utile. Dans la gestion des changements technologiques, les approbations lourdes ralentissent la livraison sans réduire les échecs, comme je l'ai montré dans un [article précédent](/fr/perspectives/article-02-governance-illusion-of-control-fr/). Le triage a un autre avantage, souvent négligé. Les personnes capables de valider un modèle d'IA sont rares, et la séparation entre le développement, la validation et l'approbation en exige plusieurs. Une gouvernance proportionnée réserve ces personnes aux modèles qui le justifient, au lieu de les épuiser sur des chiffriers sans enjeu. Quoi qu'il en soit, **E-23 récompense la qualité du triage bien plus que le nombre de signatures.**
+Un domaine voisin offre une mise en garde utile. Dans la gestion des changements technologiques, les approbations lourdes ralentissent la livraison sans réduire les échecs, comme je l'ai abordé dans un [article précédent](/fr/perspectives/article-02-governance-illusion-of-control-fr/). Le triage a un autre avantage, souvent négligé. Les personnes capables de valider un modèle d'IA sont rares, et l'indépendance exigée entre le développement et la revue en mobilise plusieurs. Une gouvernance proportionnée réserve ces personnes aux modèles qui le justifient, au lieu de les épuiser sur des chiffriers sans enjeu. Quoi qu'il en soit, **E-23 récompense la qualité du triage bien plus que le nombre de signatures.**
 
 ## Par où commencer d'ici mai 2027
 
-Il reste moins de cinq mois. Quatre gestes peuvent être faits dès maintenant :
+La date est le 1er mai, mais les questions des superviseurs sur l'inventaire viendront probablement avant. Quatre gestes peuvent être faits dès maintenant :
 
 - Vérifier combien de modèles en production ont aujourd'hui un responsable nommé et une cote de risque.
 - Demander à chaque secteur d'activité la liste des outils qui transforment des données en décisions ou en recommandations, y compris les chiffriers et les outils d'IA de fournisseurs.
