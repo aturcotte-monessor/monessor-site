@@ -1,0 +1,107 @@
+---
+title: "OSFI E-23 and the AMF Guidelines: One Model Inventory for May 1, 2027"
+excerpt: "On May 1, 2027, OSFI's E-23 and the AMF's AI guideline take effect. The shared challenge: a model inventory that stays current."
+pubDate: 2026-12-02
+author: "Alex Turcotte"
+readTime: "9 min"
+lang: "en"
+translationKey: "osfi-e23-model-risk"
+segment: "sf"
+tags: ["OSFI", "Guideline E-23", "AMF", "AI Guideline", "Model Risk Management", "AI Governance", "Financial Services", "IT Governance"]
+faq:
+  - question: "Does OSFI Guideline E-23 apply to a Quebec financial institution?"
+    answer: "OSFI Guideline E-23, Model Risk Management, applies to federally regulated financial institutions and takes effect on May 1, 2027. Insurers, financial services cooperatives, trust companies and deposit institutions incorporated in Quebec fall under the Autorité des marchés financiers instead. In March 2026, the AMF published a guideline on the use of artificial intelligence that takes effect the same day and builds on its June 2025 guideline on model risk management."
+  - question: "Is an artificial intelligence tool a model under Guideline E-23?"
+    answer: "Yes, Guideline E-23 explicitly includes artificial intelligence and machine learning methods in its definition of a model. A model is any application of statistical techniques or of theoretical, empirical or judgmental assumptions that processes input data to generate results. Models supplied by vendors and third parties, including those built into purchased software, must also be identified."
+  - question: "Must every model be validated under Guideline E-23?"
+    answer: "No, Guideline E-23 asks institutions to identify all models, then assign each a risk rating that sets how rigorously it is governed. Only models whose inherent risk is judged non-negligible enter the inventory and are subject to full lifecycle governance. A negligible-risk category can exempt a model from that governance, provided the exemption is approved and tracked through a rigorous process."
+  - question: "Does Guideline E-23 require a model approval committee?"
+    answer: "Guideline E-23 defines the model approver as an entity, an individual or a committee empowered to approve the use of a model. It therefore does not require a committee for every model. It requires instead that the level of authority needed to approve a model be set according to its risk rating."
+  - question: "What controls does OSFI recommend for AI agents?"
+    answer: "In its July 2026 bulletin on generative and agentic artificial intelligence, OSFI describes sound practices that complement Guidelines B-13, E-21 and B-10. These include assigning agents unique non-human identities, enforcing least privilege, restricting tools through allow-lists, applying approval checkpoints for high-impact actions and logging agent activity. Guideline E-23, for its part, counts the degree of autonomy among the factors in a model's risk rating."
+---
+
+On May 1, 2027, OSFI Guideline E-23, Model Risk Management, will apply to every federally regulated financial institution. Its definition of a model covers artificial intelligence and machine learning methods, but also any judgment-based method that turns data into results ([OSFI, 2025](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027)). The same day, the AMF guideline on the use of artificial intelligence takes effect for Quebec financial institutions.
+
+An institution may therefore have far more models than it thinks, including many it has never called models. Is compliance simply a validation problem, or is it an inventory problem?
+
+## E-23 is no longer only about financial risk models
+
+In many institutions, E-23 still brings to mind credit, capital or liquidity risk models, validated by a specialized team. That reading is understandable. The 2017 version was titled *Enterprise-Wide Model Risk Management for Deposit-Taking Institutions* and was aimed mainly at banks.
+
+The 2027 version changes its reach. First, it applies to all federally regulated financial institutions, including life and property and casualty insurers, trust and loan companies and foreign branches. Second, OSFI notes that institutions increasingly rely on models in business areas that traditionally did not rely on models.
+
+I have seen business teams put their own procedures in place to use agentic AI without involving IT or risk management. When this came to light, the people who raised it were accused of putting obstacles in the way, demotivating the teams and slowing innovation. These uses appear in no inventory, and that is exactly what E-23's new reach is looking for.
+
+## In Quebec, the AMF sets the same deadline for AI
+
+Insurers, financial services cooperatives, trust companies and deposit institutions incorporated in Quebec answer to the Autorité des marchés financiers rather than to OSFI. In March 2026, the AMF published its *Guideline on the Use of Artificial Intelligence*, which takes effect on the same day as E-23, May 1, 2027 ([AMF, 2026](https://lautorite.qc.ca/fileadmin/lautorite/reglementation/lignes-directrices-assurance/LD-utilisation-intelligence-artificielle_fr.pdf)). It adds to its June 2025 *Guideline on Model Risk Management*, on which it builds.
+
+The two regimes look alike. Each asks institutions to regularly identify all models, record those whose risk is judged non-negligible in a central inventory, and assign a risk rating that scales the requirements. The AMF adds expectations specific to AI: one senior executive accountable for all of the institution's AI systems, and expectations for the fair treatment of clients, notably on bias, discrimination and client communication.
+
+A financial group that runs both a federally regulated entity and a Quebec entity will therefore have to meet two definitions: a model under E-23, and an artificial intelligence system under the AMF guideline, taken from the OECD. **A single inventory designed to meet both avoids doing the same work twice.**
+
+## What E-23 considers a model
+
+The definition fits in one sentence: a model applies statistical techniques or theoretical, empirical or judgmental assumptions, including AI and machine learning methods, to process input data and generate results. It has three components: input data, processing and results.
+
+This definition covers far more than credit models. A pricing spreadsheet that applies loss assumptions, fraud detection rules, a claims triage tool or a generative AI assistant that drafts summaries for advisors can all meet it. The guideline also requires institutions to identify vendor and third-party models. An AI model built into purchased software therefore remains the institution's model, and its management also falls under Guideline B-10, Third-Party Risk Management.
+
+Building the list is the easy part. Keeping it current is much harder, because business teams switch on AI features in their vendors' software themselves, often without risk management knowing. OSFI takes this into account: in its July 2026 bulletin on generative and agentic AI, it suggests that institutions require their third parties to disclose whether and how they use AI to deliver their services ([OSFI, 2026](https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/generative-agentic-artificial-intelligence-implications-technology-cyber-security-operational)).
+
+## Identify every model, govern according to risk
+
+E-23's answer to this breadth is a risk-based approach. It works in three steps.
+
+First, the institution identifies all models in use or recently decommissioned, across the enterprise (principle 2.1). This exercise includes triage: OSFI recognizes that some identified models carry no model risk and do not need full lifecycle governance. Only models whose inherent risk is judged non-negligible enter the inventory.
+
+Second, each model receives a risk rating based on measurable criteria (principle 2.2). Quantitative factors include the size of the portfolio involved and the potential financial or operational impact. Qualitative factors include use, complexity, degree of autonomy, data reliability and impact on clients.
+
+Third, the rating sets how rigorous governance must be (principle 2.3):
+
+| The risk rating determines | Low-risk model | High-risk model |
+| --- | --- | --- |
+| Validation | Less frequent, narrower scope | More frequent, more thorough |
+| Documentation | Lighter | Complete |
+| Approval | Lower level of authority | Higher level of authority |
+| Monitoring | Less frequent | More frequent, with thresholds and contingency plans |
+
+In every case, a model's review remains independent of its development (principle 3.4). The rating scales its extent and frequency.
+
+**The heaviest work in E-23 therefore comes before validation: knowing which models exist, and which ones deserve close governance.** An institution that carefully validates its known models but overlooks the ones it never called models will not have met the guideline.
+
+Rating raises one more difficulty. I have seen organizations where risk management and internal audit, IT and the business lines do not use the same terminology or the same risk taxonomy. For these organizations, building a rating approach that covers the main aspects of model risk, as principle 2.2 asks, will be no small task: they will first have to agree on the words.
+
+## Agentic AI: part of the controls sits in the contract
+
+Agentic AI takes E-23's logic one step further. The guideline already counts the degree of autonomy among the factors in the risk rating, and it requires processes to manage autonomous decision-making, autonomous re-parametrization and model drift (principle 3.6). The July 2026 bulletin describes, as sound practices, the technology controls to consider for agents: unique non-human identities, least privilege, allow-lists of approved tools, approval checkpoints for high-impact actions and logging of their activity.
+
+When the agent runs on a vendor's platform, however, several of these controls are outside the institution's hands. The logs, the ability to stop the agent and its permission levels sit with the vendor, and the institution can reach them only if the contract provides for it. **Part of agent governance is therefore negotiated at purchase, in the contract clauses, in line with Guideline B-10.**
+
+Both texts still leave questions open. The bulletin recommends logging agent activity without saying what the logs must contain, in what format or for how long. Neither E-23 nor the bulletin offers a method to validate an agent that chains actions toward a goal and whose behaviour depends on the tools it can reach. These choices fall to the institution, and for an agent hosted by a vendor, they must be set in the contract.
+
+This dependence has a price. The more controls a vendor's platform provides, the harder it becomes to leave. The bulletin also suggests that institutions assess the portability and substitutability of their AI services, and report material concentration risks to senior management.
+
+## The risk of creating yet another committee
+
+It would be dishonest to ignore the most likely reaction. Faced with such a broad definition, an institution may be tempted to send every spreadsheet and every AI tool to the same approval committee, out of caution. The result is predictable: a queue, then teams that work around the process, so that even more models escape the inventory.
+
+The guideline does not ask for that. It defines the approver as an entity, an individual or a committee, and it requires that the level of authority needed to approve a model be set according to its risk rating. It also asks for policies, procedures and controls that are robust yet flexible, in proportion to risk. It even allows a negligible-risk category that exempts a model from lifecycle governance, provided the exemption is approved and tracked.
+
+I do recommend, however, that approval of a high-risk model involve at least one executive from the business line that uses it. Otherwise, the chief technology officer or risk management ends up under pressure to approve uses that benefit the business line, which bears none of the consequences. The AMF sets a related principle by requiring one senior executive to be accountable for all of the institution's AI systems.
+
+A neighbouring field offers a useful caution, even though technology change management is not model validation. In that field, heavy approvals slow delivery without reducing failures, as I discussed in a [previous article](/en/insights/article-02-governance-illusion-of-control-en/). Triage has another, often overlooked, advantage. People able to validate an AI model are scarce, and the required independence between development and review ties up several of them. Proportionate governance reserves these people for the models that warrant it, instead of wearing them out on spreadsheets with nothing at stake. Either way, **compliance with E-23 depends on the quality of triage far more than on the number of signatures.**
+
+## Where to start before May 2027
+
+The date is May 1, but supervisors' questions about the inventory will likely come earlier. Five steps can be taken now:
+
+- Check how many models in production have a named owner and a risk rating today.
+- Ask each business line for the list of tools that turn data into decisions or recommendations, including spreadsheets and vendor AI tools.
+- Define the triage criteria: what makes a tool a model, and what makes its risk non-negligible.
+- Build the risk rating approach, in a vocabulary shared by risk management, IT and the business lines, then assign a rating, even a provisional one, to each identified model.
+- Link vendor models to the third-party arrangements governed by Guideline B-10, including clauses on access to logs and on stopping agents.
+
+This article does not claim to assess the readiness of any particular institution. The answer depends on its current inventory, its governance framework and the role artificial intelligence already plays in it. An [IT governance review](/en/services/regulated-finance/) is designed to establish that picture.
+
+If you want to know how many models your institution really uses, and which ones deserve close governance before May 2027, let's take the time to discuss it.
