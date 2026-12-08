@@ -52,7 +52,7 @@ interface Props {
     title: string;
     subtitle: string;
     promise: string;
-    price: string;
+    price?: string;
     ai: { title: string; items: Item[] };
     examples: { title: string; items: Item[] };
     included: { title: string; items: Item[] };
@@ -71,10 +71,10 @@ interface Props {
   ways?: {
     id: string;
     title: string;
-    items: { title: string; text: string; offer: string; links: { label: string; href?: string; meeting?: boolean }[] }[];
+    items: { title: string; text: string; offer?: string; links: { label: string; href?: string; meeting?: boolean }[] }[];
     delivery: string;
   };
-  /** Encadré affiché après les façons de travailler (ex. aide financière possible). */
+  /** Encadré affiché sous l'offre d'entrée (ex. aide financière possible). */
   note?: { id?: string; title: string; text: string };
   expertise: { id: string; kicker?: string; title: string; items: Item[]; numbered?: boolean };
   /** translationKey des articles liés, dans l'ordre d'affichage. */
@@ -193,6 +193,12 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
       <div class="mt-10">
         <ContactCta href={meetingHref} label={meetingLabel} className="btn" />
       </div>
+      {note && (
+        <aside class="mt-10 max-w-4xl scroll-mt-24 rounded-2xl border border-slate-200 border-l-4 border-l-coral bg-light p-6" aria-label={note.title} id={note.id}>
+          <p class="home-h3">{note.title}</p>
+          <p class="mt-2 leading-relaxed">{note.text}</p>
+        </aside>
+      )}
     </div>
   </section>
 
@@ -221,35 +227,33 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
     </section>
   )}
 
-  <!-- AVANT / APRÈS -->
+  <!-- AVANT / APRÈS : une ligne par paire, flèche corail entre « Sans » et « Avec » ; empilé sur téléphone -->
   {change && (
     <section class={`${shade('change')} py-20 text-ink`} id={change.id}>
       <div class={container}>
         <h2 class="home-h2">{change.title}</h2>
-        <div class="mt-10 grid gap-4 md:grid-cols-2">
-          <div class={`rounded-2xl border border-slate-200 ${alt('change')} p-6 md:p-8`}>
-            <h3 class="text-lg font-semibold text-ink">{change.withoutLabel}</h3>
-            <ul class="mt-5 space-y-4">
-              {change.rows.map((row) => (
-                <li class="flex gap-3 leading-relaxed">
-                  <span class="mt-3 h-px w-4 shrink-0 bg-slate-400" aria-hidden="true"></span>
-                  <span>{row.without}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div class="rounded-2xl bg-teal p-6 text-light md:p-8">
-            <h3 class="text-lg font-semibold">{change.withLabel}</h3>
-            <ul class="mt-5 space-y-4">
-              {change.rows.map((row) => (
-                <li class="flex gap-3 leading-relaxed">
-                  <span class="mt-3 h-px w-4 shrink-0 bg-coral" aria-hidden="true"></span>
-                  <span>{row.with}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div class="mt-10 hidden md:grid md:grid-cols-[1fr_3rem_1fr] md:gap-x-2" aria-hidden="true">
+          <p class="text-center text-lg font-semibold text-ink">{change.withoutLabel}</p>
+          <span></span>
+          <p class="text-center text-lg font-semibold text-teal">{change.withLabel}</p>
         </div>
+        <ul class="mt-6 space-y-6 md:mt-4 md:space-y-3">
+          {change.rows.map((row) => (
+            <li class="grid items-stretch gap-2 md:grid-cols-[1fr_3rem_1fr] md:gap-x-2">
+              <p class={`flex flex-col justify-center rounded-2xl border border-slate-200 ${alt('change')} px-5 py-4 leading-relaxed md:text-center`}>
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600 md:sr-only">{change.withoutLabel}</span>
+                <span>{row.without}</span>
+              </p>
+              <span class="flex items-center justify-center text-2xl font-semibold text-coral-text" aria-hidden="true">
+                <span class="md:hidden">↓</span><span class="hidden md:inline">→</span>
+              </span>
+              <p class="flex flex-col justify-center rounded-2xl bg-teal px-5 py-4 leading-relaxed text-light md:text-center">
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-light/80 md:sr-only">{change.withLabel}</span>
+                <span>{row.with}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
@@ -265,7 +269,7 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
               <p class="font-bold tracking-[0.12em] text-coral-text">{String(index + 1).padStart(2, '0')}</p>
               <h3 class="offer-h3 mt-2">{item.title}</h3>
               <p class="mt-3 leading-relaxed">{item.text}</p>
-              <p class="mt-4 font-semibold text-teal">{item.offer}</p>
+              {item.offer && <p class="mt-4 font-semibold text-teal">{item.offer}</p>}
               <div class="mt-auto flex flex-col gap-2 pt-5">
                 {item.links.map((link) => link.meeting
                   ? <ContactCta href={meetingHref} label={link.label} className="font-semibold text-teal underline underline-offset-4" />
@@ -275,12 +279,6 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
           ))}
         </ol>
         <p class="mt-8 max-w-4xl leading-relaxed">{ways.delivery}</p>
-        {note && (
-          <aside class={`mt-8 max-w-4xl rounded-2xl border border-slate-200 border-l-4 border-l-coral ${alt('ways')} p-6`} aria-label={note.title} id={note.id}>
-            <p class="home-h3">{note.title}</p>
-            <p class="mt-2 leading-relaxed">{note.text}</p>
-          </aside>
-        )}
       </div>
     </section>
   )}
@@ -293,7 +291,7 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
         <h2 class="home-h2">{solutions.title}</h2>
         <p class="mt-3 max-w-3xl text-lg font-semibold leading-relaxed text-teal">{solutions.subtitle}</p>
         <p class="mt-4 max-w-3xl text-lg leading-relaxed">{solutions.promise}</p>
-        <p class="mt-4 font-semibold text-teal">{solutions.price}</p>
+        {solutions.price && <p class="mt-4 font-semibold text-teal">{solutions.price}</p>}
 
         <div class="mt-14"><h3 class="offer-h3">{solutions.ai.title}</h3></div>
         <div class="mt-6 grid gap-4 md:grid-cols-2">
