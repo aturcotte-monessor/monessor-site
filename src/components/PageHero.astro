@@ -9,11 +9,13 @@ interface Props {
   kicker: string;
   title: string;
   lead?: string;
+  /** Petite ligne sous le chapeau (ex. termes équivalents). */
+  note?: string;
   /** Bouton de rendez-vous dans le héros (désactivé sur la page de confidentialité). */
   cta?: boolean;
 }
 
-const { locale, kicker, title, lead, cta = true } = Astro.props;
+const { locale, kicker, title, lead, note, cta = true } = Astro.props;
 ---
 
 <section class="relative overflow-hidden bg-teal-deep">
@@ -22,6 +24,7 @@ const { locale, kicker, title, lead, cta = true } = Astro.props;
     <p class="home-kicker text-coral">{kicker}</p>
     <h1 class="home-h1">{title}</h1>
     {lead && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-light/85">{lead}</p>}
+    {note && <p class="mt-4 max-w-2xl text-sm leading-relaxed text-light/75">{note}</p>}
     {cta && (
       <div class="mt-8">
         <ContactCta

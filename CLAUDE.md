@@ -4,6 +4,7 @@
 - Framework: Astro.js avec composants MDX
 - Styles: Tailwind CSS 4 (jetons de couleur dans le `@theme` de `src/styles/global.css`)
 - Routes : symétriques `/fr/...` et `/en/...` (pages FR dans `src/pages/fr/`, analyses FR sous `/fr/perspectives/`, EN sous `/en/insights/`). La racine `/` et les anciennes URL françaises sont redirigées par `vercel.json` (302 selon la langue du navigateur, 301 pour les anciennes URL) ; toute page renommée doit y ajouter sa 301.
+- Pages de service PME : `/fr/services/pme/` (point de départ), `/fr/services/direction-ti/`, `/fr/services/solutions-sur-mesure/`, `/fr/services/mandats-cibles/` ; EN `/en/services/sme/`, `/en/services/fractional-it/`, `/en/services/custom-software/`, `/en/services/targeted-engagements/`. Toute paire FR/EN aux slugs différents s'ajoute dans `src/utils/i18nRoutes.ts` et dans `STATIC_PAIRS` d'`astro.config.mjs`.
 - Analytique: Fathom Analytics (liste fermée `FathomEvent` dans `src/utils/tracking.ts` ; règles dans la section « Fathom » du README : ne jamais renommer un nom en production)
 
 ## Règles de Style & Design System

@@ -8,13 +8,13 @@ import InsightCard from './InsightCard.astro';
 import Icon from './Icon.astro';
 import ChevronLines from './ChevronLines.astro';
 import EssorPriceNote from './EssorPriceNote.astro';
-import { meetingUrl, meetingLabel as bookingLabel } from '../utils/tracking';
+import { meetingUrl, meetingLabel as bookingLabel, type FathomEvent } from '../utils/tracking';
 import { articleSegments } from '../utils/articleSegments';
 
 type IconName = Parameters<typeof Icon>[0]['name'];
 type Item = { icon?: IconName; title: string; text: string; meta?: string };
 /** Carte d'offre à prix fixe (ex. Bilan, Audit) : `scope` précise la portée couverte par le prix. */
-type OfferCard = { title: string; tagline: string; meta: string; price: string; text: string; scope?: string };
+type OfferCard = { title: string; tagline: string; meta: string; price: string; text: string; scope?: string; detailLabel?: string };
 
 interface Props {
   locale: 'fr' | 'en';
@@ -40,40 +40,42 @@ interface Props {
     essor?: boolean;
     cards?: OfferCard[];
     notes?: string[];
-    /** Encadré corail sous les notes (ex. Avis ciblé TI). */
-    callout?: { title: string; text: string };
+    /** Encadré corail sous les notes (ex. Avis ciblé TI) ; `id` sert d'ancre. */
+    callout?: { id?: string; title: string; text: string };
     itemsTitle?: string;
     items: Item[];
+    /** Les `items` (et l'encadré `note`) dans un bloc repliable portant cet id, ouvert par le lien `detailLabel` d'une carte. */
+    detailsId?: string;
   };
-  /** Deuxième offre : solutions logicielles sur mesure (PME seulement). */
-  solutions?: {
+  /** Parcours en étapes numérotées, du premier appel à la suite (PME seulement). */
+  journey?: { id: string; title: string; steps: (Item & { href?: string; linkLabel?: string })[] };
+  /** Avant / après : ce qui change avec Monessor (PME seulement). */
+  change?: { id: string; title: string; withoutLabel: string; withLabel: string; rows: { without: string; with: string }[] };
+  /**
+   * Trois façons de travailler ensemble après le premier mandat (PME seulement).
+   * Un lien `meeting: true` ouvre la page de réservation (événement Fathom de rendez-vous).
+   */
+  ways?: {
     id: string;
-    kicker: string;
     title: string;
-    subtitle: string;
-    promise: string;
-    price: string;
-    ai: { title: string; items: Item[] };
-    examples: { title: string; items: Item[] };
-    included: { title: string; items: Item[] };
-    disciplines: { title: string; intro: string; items: Item[] };
-    limits: { title: string; items: string[] };
-    strategy: { text: string; link: { label: string; href: string } };
+    items: { title: string; text: string; offer?: string; links: { label: string; href?: string; meeting?: boolean; event?: FathomEvent }[] }[];
+    delivery: string;
   };
-  /** Démarche par étapes (PME seulement). */
-  path?: { id: string; title: string; intro: string; steps: Item[] };
-  /** Encadré affiché après les offres et les prix (ex. aide financière possible). */
+  /** Encadré affiché sous l'offre d'entrée (ex. aide financière possible). */
   note?: { id?: string; title: string; text: string };
-  expertise: { id: string; kicker?: string; title: string; items: Item[]; numbered?: boolean };
+  /** `note` : phrase sous les cartes (ex. modes d'engagement). */
+  expertise?: { id: string; kicker?: string; title: string; items: Item[]; numbered?: boolean; note?: string };
   /** translationKey des articles liés, dans l'ordre d'affichage. */
   insights: { title: string; keys: string[]; allLabel: string };
   neutrality: { id: string; title: string; text: string; delivery: string };
   other: { id: string; question: string; label: string; href: string };
+  /** Anciennes ancres de la page déplacées vers d'autres pages : « #ancre » → adresse. */
+  anchorRedirects?: Record<string, string>;
 }
 
-const { locale, segment, title, description, jsonLd, hero, issues, offer, solutions, path, note, expertise, insights, neutrality, other } = Astro.props;
-// Alternance des fonds clair / blanc : la section des solutions décale les suivantes d'un cran
-const shade = (index: number) => ((index + (solutions ? 1 : 0)) % 2 === 0 ? 'bg-light' : 'bg-white');
+const { locale, segment, title, description, jsonLd, hero, issues, offer, journey, change, ways, note, expertise, insights, neutrality, other, anchorRedirects } = Astro.props;
+// Page « point de départ » (PME) : les trois façons de travailler ensemble mènent aux pages de service.
+const startPage = Boolean(ways);
 const container = 'mx-auto max-w-7xl px-6 lg:px-8';
 // Sous un intertitre (`itemsTitle`), les éléments de l'offre descendent d'un niveau de titre
 const OfferItemHeading = offer.itemsTitle ? 'h4' : 'h3';
@@ -85,6 +87,15 @@ const related = insights.keys
   .map((key) => all.find((e) => e.data.lang === locale && e.data.translationKey === key))
   .filter((e): e is NonNullable<typeof e> => Boolean(e));
 const insightsBase = locale === 'fr' ? '/fr/perspectives/' : '/en/insights/';
+
+// Ordre des sections après le héros et alternance des fonds clair / blanc selon les sections présentes.
+// `alt` donne le fond contraire, pour les cartes posées dans une section.
+const order = (startPage
+  ? ['issues', change && 'change', journey && 'journey', 'offer', 'ways', 'neutrality', related.length > 0 && 'insights']
+  : ['issues', 'offer', expertise && 'expertise', related.length > 0 && 'insights', 'neutrality'])
+  .filter((key): key is string => Boolean(key));
+const shade = (key: string) => (order.indexOf(key) % 2 === 0 ? 'bg-light' : 'bg-white');
+const alt = (key: string) => (shade(key) === 'bg-light' ? 'bg-white' : 'bg-light');
 
 // Image de partage propre au service et à la langue (public/assets/og/)
 const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-fr' : 'og-sme-en') : `og-finance-${locale}`}.jpg`;
@@ -110,7 +121,7 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
   </section>
 
   <!-- ENJEUX -->
-  <section class="bg-light py-20 text-ink" id={issues.id}>
+  <section class={`${shade('issues')} py-20 text-ink`} id={issues.id}>
     <div class={container}>
       <h2 class="home-h2">{issues.title}</h2>
       {issues.audience && <p class="mt-4 max-w-3xl text-lg leading-relaxed">{issues.audience}</p>}
@@ -126,8 +137,61 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
     </div>
   </section>
 
+  <!-- AVANT / APRÈS : une ligne par paire, flèche corail entre « Sans » et « Avec » ; empilé sur téléphone -->
+  {change && (
+    <section class={`${shade('change')} py-20 text-ink`} id={change.id}>
+      <div class={container}>
+        <h2 class="home-h2">{change.title}</h2>
+        <div class="mt-10 hidden md:grid md:grid-cols-[1fr_3rem_1fr] md:gap-x-2" aria-hidden="true">
+          <p class="text-center text-lg font-semibold text-ink">{change.withoutLabel}</p>
+          <span></span>
+          <p class="text-center text-lg font-semibold text-teal">{change.withLabel}</p>
+        </div>
+        <ul class="mt-6 space-y-6 md:mt-4 md:grid md:auto-rows-fr md:gap-3 md:space-y-0">
+          {change.rows.map((row) => (
+            <li class="grid items-stretch gap-2 md:grid-cols-[1fr_3rem_1fr] md:gap-x-2">
+              <p class={`flex flex-col justify-center rounded-2xl border border-slate-200 ${alt('change')} px-5 py-4 leading-relaxed md:text-center`}>
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600 md:sr-only">{change.withoutLabel}</span>
+                <span>{row.without}</span>
+              </p>
+              <span class="flex items-center justify-center text-2xl font-semibold text-coral-text" aria-hidden="true">
+                <span class="md:hidden">↓</span><span class="hidden md:inline">→</span>
+              </span>
+              <p class="flex flex-col justify-center rounded-2xl bg-teal px-5 py-4 leading-relaxed text-light md:text-center">
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-light/80 md:sr-only">{change.withLabel}</span>
+                <span>{row.with}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- PARCOURS EN ÉTAPES -->
+  {journey && (
+    <section class={`${shade('journey')} py-20 text-ink`} id={journey.id}>
+      <div class={container}>
+        <h2 class="home-h2">{journey.title}</h2>
+        <ol class="mt-10 grid gap-4 lg:grid-cols-4">
+          {journey.steps.map((step, index) => (
+            <li class={`flex gap-4 rounded-2xl border border-slate-200 ${alt('journey')} p-6 lg:flex-col lg:gap-0`}>
+              <p class="font-bold tracking-[0.12em] text-coral-text">{String(index + 1).padStart(2, '0')}</p>
+              <div>
+                <h3 class="home-h3 lg:mt-2">{step.title}</h3>
+                {step.meta && <p class="mt-1 text-sm font-semibold text-teal">{step.meta}</p>}
+                <p class="mt-2 leading-relaxed">{step.text}</p>
+                {step.href && <a class="mt-3 inline-block font-semibold text-teal underline underline-offset-4" href={step.href}>{step.linkLabel}</a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
   <!-- OFFRE D'ENTRÉE -->
-  <section class="bg-white py-20 text-ink" id={offer.id}>
+  <section class={`${shade('offer')} py-20 text-ink`} id={offer.id}>
     <div class={container}>
       <p class="home-kicker text-teal">{offer.kicker}</p>
       <h2 class="home-h2">{offer.title}</h2>
@@ -144,6 +208,7 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
               <p class="mt-4 leading-relaxed"><strong class="font-semibold text-teal">{locale === 'fr' ? 'Vous obtenez :' : 'You get:'}</strong> {card.text}</p>
               <p class="mt-6 text-2xl font-bold text-teal">{card.price}</p>
               {card.scope && <p class="mt-2 text-sm leading-relaxed">{card.scope}</p>}
+              {card.detailLabel && offer.detailsId && <a class="mt-4 inline-block font-semibold text-teal underline underline-offset-4" href={`#${offer.detailsId}`} data-open-details>{card.detailLabel}</a>}
             </article>
           ))}
         </div>
@@ -154,13 +219,20 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
         </div>
       )}
       {offer.callout && (
-        <aside class="mt-6 rounded-2xl border border-slate-200 border-l-4 border-l-coral bg-white p-6">
+        <aside class="mt-6 scroll-mt-24 rounded-2xl border border-slate-200 border-l-4 border-l-coral bg-white p-6" id={offer.callout.id}>
           <h3 class="text-lg font-semibold text-teal">{offer.callout.title}</h3>
           <p class="mt-2 leading-relaxed">{offer.callout.text}</p>
         </aside>
       )}
-      {offer.itemsTitle && <div class="mt-14"><h3 class="offer-h3">{offer.itemsTitle}</h3></div>}
-      <div class={`${offer.itemsTitle ? 'mt-8' : 'mt-10'} grid gap-x-10 gap-y-8 md:grid-cols-2`}>
+{offer.detailsId ? (
+        <details class="group mt-8 scroll-mt-24 rounded-2xl border border-slate-200 p-6 md:p-8" id={offer.detailsId}>
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+            <h3 class="offer-h3">{offer.itemsTitle}</h3>
+            <span class="accordion-chevron transition-transform group-open:rotate-180" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </summary>
+          <div class={`${offer.itemsTitle ? 'mt-8' : 'mt-10'} grid gap-x-10 gap-y-8 md:grid-cols-2`}>
         {offer.items.map((item) => (
           <div class="flex gap-4">
             <span class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-light text-teal">
@@ -173,134 +245,52 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
           </div>
         ))}
       </div>
-      <div class="mt-10">
-        <ContactCta href={meetingHref} label={meetingLabel} className="btn" />
+          {note && (
+            <aside class="mt-10 max-w-4xl scroll-mt-24 rounded-2xl border border-slate-200 border-l-4 border-l-coral bg-light p-6" aria-label={note.title} id={note.id}>
+              <p class="home-h3">{note.title}</p>
+              <p class="mt-2 leading-relaxed">{note.text}</p>
+            </aside>
+          )}
+        </details>
+      ) : (
+        <>
+          {offer.itemsTitle && <div class="mt-14"><h3 class="offer-h3">{offer.itemsTitle}</h3></div>}
+          <div class={`${offer.itemsTitle ? 'mt-8' : 'mt-10'} grid gap-x-10 gap-y-8 md:grid-cols-2`}>
+        {offer.items.map((item) => (
+          <div class="flex gap-4">
+            <span class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-light text-teal">
+              {item.icon && <Icon name={item.icon} size={22} />}
+            </span>
+            <div>
+              <OfferItemHeading class="home-h3">{item.title}</OfferItemHeading>
+              <p class="mt-2 leading-relaxed">{item.text}</p>
+            </div>
+          </div>
+        ))}
       </div>
+          <div class="mt-10">
+            <ContactCta href={meetingHref} label={meetingLabel} className="btn" />
+          </div>
+          {note && (
+            <aside class="mt-10 max-w-4xl scroll-mt-24 rounded-2xl border border-slate-200 border-l-4 border-l-coral bg-light p-6" aria-label={note.title} id={note.id}>
+              <p class="home-h3">{note.title}</p>
+              <p class="mt-2 leading-relaxed">{note.text}</p>
+            </aside>
+          )}
+        </>
+      )}
     </div>
   </section>
 
-  <!-- SOLUTIONS LOGICIELLES SUR MESURE -->
-  {solutions && (
-    <section class="bg-light py-20 text-ink" id={solutions.id}>
-      <div class={container}>
-        <p class="home-kicker text-teal">{solutions.kicker}</p>
-        <h2 class="home-h2">{solutions.title}</h2>
-        <p class="mt-3 max-w-3xl text-lg font-semibold leading-relaxed text-teal">{solutions.subtitle}</p>
-        <p class="mt-4 max-w-3xl text-lg leading-relaxed">{solutions.promise}</p>
-        <p class="mt-4 font-semibold text-teal">{solutions.price}</p>
-
-        <div class="mt-14"><h3 class="offer-h3">{solutions.ai.title}</h3></div>
-        <div class="mt-6 grid gap-4 md:grid-cols-2">
-          {solutions.ai.items.map((item) => (
-            <article class="rounded-2xl border border-slate-200 bg-white p-6">
-              {item.icon && <Icon name={item.icon} size={28} class="text-teal" />}
-              <h4 class="home-h3 mt-4">{item.title}</h4>
-              <p class="mt-2 leading-relaxed">{item.text}</p>
-            </article>
-          ))}
-        </div>
-
-        <div class="mt-14"><h3 class="offer-h3">{solutions.examples.title}</h3></div>
-        <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {solutions.examples.items.map((item) => (
-            <div class="flex gap-4">
-              <span class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-teal">
-                {item.icon && <Icon name={item.icon} size={22} />}
-              </span>
-              <div>
-                <h4 class="home-h3">{item.title}</h4>
-                <p class="mt-2 leading-relaxed">{item.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div class="mt-14"><h3 class="offer-h3">{solutions.included.title}</h3></div>
-        <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {solutions.included.items.map((item) => (
-            <div class="flex gap-4">
-              <span class="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-teal">
-                {item.icon && <Icon name={item.icon} size={22} />}
-              </span>
-              <div>
-                <h4 class="home-h3">{item.title}</h4>
-                <p class="mt-2 leading-relaxed">{item.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div class="mt-14"><h3 class="offer-h3">{solutions.disciplines.title}</h3></div>
-        <p class="mt-3 max-w-3xl leading-relaxed">{solutions.disciplines.intro}</p>
-        <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {solutions.disciplines.items.map((item) => (
-            <article class="rounded-2xl border border-slate-200 bg-white p-6">
-              {item.icon && <Icon name={item.icon} size={28} class="text-teal" />}
-              <h4 class="home-h3 mt-4">{item.title}</h4>
-              <p class="mt-2 leading-relaxed">{item.text}</p>
-            </article>
-          ))}
-        </div>
-
-        <div class="mt-12 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <h3 class="offer-h3">{solutions.limits.title}</h3>
-            <ul class="mt-4 space-y-3">
-              {solutions.limits.items.map((line) => (
-                <li class="flex gap-3 leading-relaxed">
-                  <span class="mt-2.5 h-px w-4 shrink-0 bg-coral" aria-hidden="true"></span>
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <aside class="self-start rounded-2xl border border-slate-200 border-l-4 border-l-coral bg-white p-6">
-            <p class="leading-relaxed">{solutions.strategy.text}</p>
-            <a class="mt-3 inline-block font-semibold text-teal underline underline-offset-4" href={solutions.strategy.link.href}>{solutions.strategy.link.label}</a>
-          </aside>
-        </div>
-
-        <div class="mt-10">
-          <ContactCta href={meetingHref} label={meetingLabel} className="btn" />
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- DÉMARCHE PAR ÉTAPES -->
-  {path && (
-    <section class={`${shade(0)} py-20 text-ink`} id={path.id}>
-      <div class={container}>
-        <h2 class="home-h2">{path.title}</h2>
-        <p class="mt-4 max-w-3xl leading-relaxed">{path.intro}</p>
-        <ol class={`mt-10 grid gap-4 ${path.steps.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
-          {path.steps.map((step, index) => (
-            <li class="rounded-2xl border border-slate-200 bg-white p-6">
-              <p class="font-bold tracking-[0.12em] text-teal">{String(index + 1).padStart(2, '0')}</p>
-              <h3 class="home-h3 mt-2">{step.title}</h3>
-              {step.meta && <p class="mt-1 text-sm font-semibold text-teal">{step.meta}</p>}
-              <p class="mt-2 leading-relaxed">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-        {note && (
-          <aside class={`mt-8 max-w-4xl rounded-2xl border border-slate-200 border-l-4 border-l-coral ${shade(0) === 'bg-white' ? 'bg-light' : 'bg-white'} p-6`} aria-label={note.title} id={note.id}>
-            <p class="home-h3">{note.title}</p>
-            <p class="mt-2 leading-relaxed">{note.text}</p>
-          </aside>
-        )}
-      </div>
-    </section>
-  )}
-
   <!-- MANDATS CIBLÉS OU EXPERTISE -->
-  <section class={`${shade(path ? 1 : 0)} py-20 text-ink`} id={expertise.id}>
+  {expertise && (
+  <section class={`${shade('expertise')} py-20 text-ink`} id={expertise.id}>
     <div class={container}>
       {expertise.kicker && <p class="home-kicker text-teal">{expertise.kicker}</p>}
       <h2 class="home-h2">{expertise.title}</h2>
       <div class={`mt-10 grid gap-4 ${expertise.numbered ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         {expertise.items.map((item, index) => (
-          <article class="rounded-2xl border border-slate-200 bg-white p-6">
+          <article class={`rounded-2xl border border-slate-200 ${alt('expertise')} p-6`}>
             <div class="flex items-center justify-between text-teal">
               {item.icon && <Icon name={item.icon} size={28} />}
               {expertise.numbered && <span class="font-bold tracking-[0.12em]">{String(index + 1).padStart(2, '0')}</span>}
@@ -310,12 +300,55 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
           </article>
         ))}
       </div>
+      {expertise.note && <p class="mt-8 max-w-4xl leading-relaxed">{expertise.note}</p>}
     </div>
   </section>
+  )}
+
+  <!-- TROIS FAÇONS DE TRAVAILLER ENSEMBLE -->
+  {ways && (
+    <section class={`${shade('ways')} py-20 text-ink`} id={ways.id}>
+      <div class={container}>
+        <h2 class="home-h2">{ways.title}</h2>
+        <ol class="mt-10 grid gap-4 lg:grid-cols-3">
+          {ways.items.map((item, index) => (
+            <li class={`flex flex-col rounded-2xl border border-slate-200 ${alt('ways')} p-6 md:p-8`}>
+              <p class="font-bold tracking-[0.12em] text-coral-text">{String(index + 1).padStart(2, '0')}</p>
+              <h3 class="offer-h3 mt-2">{item.title}</h3>
+              <p class="mt-3 leading-relaxed">{item.text}</p>
+              {item.offer && <p class="mt-4 font-semibold text-teal">{item.offer}</p>}
+              {item.links.length > 0 && <div class="mt-auto flex flex-col gap-2 pt-5">
+                {item.links.map((link) => link.meeting
+                  ? <ContactCta href={meetingHref} label={link.label} className="font-semibold text-teal underline underline-offset-4" />
+                  : <a class="font-semibold text-teal underline underline-offset-4" href={link.href} data-fathom-event={link.event}>{link.label}</a>)}
+              </div>}
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 max-w-4xl leading-relaxed">{ways.delivery}</p>
+        <div class="mt-8">
+          <ContactCta href={meetingHref} label={meetingLabel} className="btn" />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- NEUTRALITÉ (page point de départ : avant les analyses) -->
+  {startPage && (
+  <section class={`${shade('neutrality')} py-20 text-ink`} id={neutrality.id}>
+    <div class={container}>
+      <div class="rounded-2xl bg-teal p-6 text-light md:p-8">
+        <p class="text-lg font-semibold">{neutrality.title}</p>
+        <p class="mt-2 max-w-4xl text-light/90">{neutrality.text}</p>
+        <p class="mt-3 max-w-4xl text-light/90">{neutrality.delivery}</p>
+      </div>
+    </div>
+  </section>
+  )}
 
   <!-- ANALYSES LIÉES -->
   {related.length > 0 && (
-    <section class={`${shade(path ? 2 : 1)} py-20 text-ink`} id="perspectives">
+    <section class={`${shade('insights')} py-20 text-ink`} id="perspectives">
       <div class={container}>
         <h2 class="home-h2">{insights.title}</h2>
         <div class="mt-10 grid gap-4 md:grid-cols-2">
@@ -330,12 +363,19 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
           ))}
         </div>
         <a class="btn btn--outline-teal mt-8" href={insightsBase}>{insights.allLabel}</a>
+        {startPage && (
+          <div class="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-10 lg:flex-row lg:items-center lg:justify-between" id={other.id}>
+            <p class="home-h3">{other.question}</p>
+            <a class="shrink-0 font-semibold text-teal underline underline-offset-4" href={other.href}>{other.label}</a>
+          </div>
+        )}
       </div>
     </section>
   )}
 
-  <!-- NEUTRALITÉ -->
-  <section class={`${shade(path ? 3 : 2)} py-20 text-ink`} id={neutrality.id}>
+  <!-- NEUTRALITÉ (autres pages : en fin de page) -->
+  {!startPage && (
+  <section class={`${shade('neutrality')} py-20 text-ink`} id={neutrality.id}>
     <div class={container}>
       <div class="rounded-2xl bg-teal p-6 text-light md:p-8">
         <p class="text-lg font-semibold">{neutrality.title}</p>
@@ -350,4 +390,27 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
       </div>
     </div>
   </section>
+  )}
+
+  {anchorRedirects && (
+    <script is:inline define:vars={{ anchorRedirects }}>
+      // Anciennes ancres de cette page déplacées vers d'autres pages
+      if (anchorRedirects[location.hash]) location.replace(anchorRedirects[location.hash]);
+    </script>
+  )}
+  <script>
+    // Lien « Voir le détail » : ouvre le bloc repliable visé avant d'y défiler
+    const openTarget = () => {
+      const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-open-details]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = document.getElementById(link.hash.slice(1));
+        if (target instanceof HTMLDetailsElement) target.open = true;
+      });
+    });
+    openTarget();
+    window.addEventListener('hashchange', openTarget);
+  </script>
 </Layout>

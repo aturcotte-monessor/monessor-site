@@ -22,7 +22,7 @@ export const meetingUrl = (locale: Locale) => MEETING_URLS[locale];
 export const meetingLabel = (locale: Locale) => (locale === 'fr' ? 'Réserver un appel sans frais' : 'Book a free call');
 
 /** Canal d'un événement Fathom : la page où le clic a lieu. */
-export type FathomChannel = 'Home' | 'PME' | 'Regulated Finance' | 'Other';
+export type FathomChannel = 'Home' | 'PME' | 'Regulated Finance' | 'Fractional IT' | 'Custom Software' | 'Targeted Engagements' | 'Other';
 
 /**
  * Liste fermée des noms d'événements Fathom. Ne jamais renommer un nom déjà en production :
@@ -36,6 +36,9 @@ export type FathomEvent =
   | 'Personal Site Clicked'
   | 'Service Page Clicked | PME'
   | 'Service Page Clicked | Regulated Finance'
+  | 'Rhythm Card Clicked | Fractional IT'
+  | 'Rhythm Card Clicked | Custom Software'
+  | 'Rhythm Card Clicked | Targeted Engagements'
   | '404 Viewed';
 
 /** Canal selon le chemin de la page : accueil, page de service PME, page de service Finance réglementée, ou autre. */
@@ -44,6 +47,9 @@ export function fathomChannel(pathname: string): FathomChannel {
   if (path === '/fr/' || path === '/en/') return 'Home';
   if (path === '/fr/services/pme/' || path === '/en/services/sme/') return 'PME';
   if (path === '/fr/services/finance-reglementee/' || path === '/en/services/regulated-finance/') return 'Regulated Finance';
+  if (path === '/fr/services/direction-ti/' || path === '/en/services/fractional-it/') return 'Fractional IT';
+  if (path === '/fr/services/solutions-sur-mesure/' || path === '/en/services/custom-software/') return 'Custom Software';
+  if (path === '/fr/services/mandats-cibles/' || path === '/en/services/targeted-engagements/') return 'Targeted Engagements';
   return 'Other';
 }
 

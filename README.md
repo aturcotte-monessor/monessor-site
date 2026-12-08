@@ -34,15 +34,16 @@ npm run preview    # sert dist/ en local
 
 Noms d'événements (liste fermée, type `FathomEvent` de `src/utils/tracking.ts`) :
 
-- `Meeting Clicked | Home`, `Meeting Clicked | PME`, `Meeting Clicked | Regulated Finance`, `Meeting Clicked | Other` : tous les boutons « Planifier une rencontre » (en-tête, menu mobile, héros, offre, vignette, articles).
+- `Meeting Clicked | Home`, `Meeting Clicked | PME`, `Meeting Clicked | Regulated Finance`, `Meeting Clicked | Fractional IT`, `Meeting Clicked | Custom Software`, `Meeting Clicked | Targeted Engagements`, `Meeting Clicked | Other` : tous les boutons « Planifier une rencontre » (en-tête, menu mobile, héros, offre, vignette, articles).
 - `Email Clicked`, `Phone Clicked`, `LinkedIn Clicked`, `Personal Site Clicked` : tous emplacements confondus.
 - `Service Page Clicked | PME`, `Service Page Clicked | Regulated Finance` : liens des pages d'accueil FR et EN vers les pages de service.
+- `Rhythm Card Clicked | Fractional IT`, `Rhythm Card Clicked | Custom Software`, `Rhythm Card Clicked | Targeted Engagements` : liens des cartes « vous choisissez le rythme » de la page PME vers les pages de service.
 - `404 Viewed` : une fois au chargement des pages 404.
 
 Règles :
 
 - **Ne jamais renommer un nom déjà en production** : Fathom le compterait comme un nouvel événement et l'historique serait coupé. Ajouter un nom, au besoin, plutôt que d'en modifier un.
-- **Canal = page du clic** (`fathomChannel()`) : `/fr/` et `/en/` → Home ; `/fr/services/pme/` et `/en/services/sme/` → PME ; `/fr/services/finance-reglementee/` et `/en/services/regulated-finance/` → Regulated Finance ; tout le reste → Other. Ni la langue ni la page ne figurent dans le nom.
+- **Canal = page du clic** (`fathomChannel()`) : `/fr/` et `/en/` → Home ; `/fr/services/pme/` et `/en/services/sme/` → PME ; `/fr/services/finance-reglementee/` et `/en/services/regulated-finance/` → Regulated Finance ; `/fr/services/direction-ti/` et `/en/services/fractional-it/` → Fractional IT ; `/fr/services/solutions-sur-mesure/` et `/en/services/custom-software/` → Custom Software ; `/fr/services/mandats-cibles/` et `/en/services/targeted-engagements/` → Targeted Engagements ; tout le reste → Other. Ni la langue ni la page ne figurent dans le nom.
 - Un seul mécanisme : l'attribut `data-fathom-event` (clics) ou `data-fathom-view` (vues), lu par `public/scripts/main.js`.
 - `?fathom=off` ajouté à n'importe quelle URL du site exclut ce navigateur des statistiques ; `?fathom=on` le réinclut. Le paramètre est retiré de l'adresse et la console confirme le changement.
 
