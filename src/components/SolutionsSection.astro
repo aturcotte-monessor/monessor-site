@@ -14,6 +14,8 @@ export interface Solutions {
   subtitle: string;
   promise: string;
   price?: string;
+  /** Gains visés, affichés en premier (ex. automatisation, efficience, innovation). */
+  gains?: { title: string; items: Item[] };
   ai: { title: string; items: Item[] };
   examples: { title: string; items: Item[] };
   included: { title: string; items: Item[] };
@@ -49,6 +51,21 @@ const meetingHref = meetingUrl(locale);
     )}
     <p class={`${headless ? '' : 'mt-4 '}max-w-3xl text-lg leading-relaxed`}>{solutions.promise}</p>
     {solutions.price && <p class="mt-4 font-semibold text-teal">{solutions.price}</p>}
+
+    {solutions.gains && (
+      <>
+        <div class="mt-14"><h3 class="offer-h3">{solutions.gains.title}</h3></div>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          {solutions.gains.items.map((item) => (
+            <article class={`rounded-2xl border border-slate-200 ${altClass} p-6`}>
+              {item.icon && <Icon name={item.icon} size={28} class="text-teal" />}
+              <h4 class="home-h3 mt-4">{item.title}</h4>
+              <p class="mt-2 leading-relaxed">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </>
+    )}
 
     <div class="mt-14"><h3 class="offer-h3">{solutions.ai.title}</h3></div>
     <div class="mt-6 grid gap-4 md:grid-cols-2">

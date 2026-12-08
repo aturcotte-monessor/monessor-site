@@ -12,12 +12,12 @@ const { locale } = Astro.props;
 
 const meta = {
   fr: {
-    title: 'Solutions logicielles sur mesure développées avec l’IA | Monessor',
-    description: 'Un outil sur mesure qui règle un point de friction précis, développé avec l’IA et livré en quelques semaines avec la rigueur d’un produit logiciel.'
+    title: 'Automatisation et solutions logicielles sur mesure avec l’IA | Monessor',
+    description: 'Automatiser les tâches répétitives, gagner en efficience et lancer de nouveaux services : des outils sur mesure développés avec l’IA, livrés en quelques semaines.'
   },
   en: {
-    title: 'Custom software solutions built with AI | Monessor',
-    description: 'A custom tool that removes one specific friction point, built with AI and delivered in a few weeks with the rigour of a software product.'
+    title: 'Automation and custom software solutions with AI | Monessor',
+    description: 'Automate repetitive tasks, gain efficiency and launch new services: custom tools built with AI, delivered in a few weeks.'
   }
 }[locale];
 
@@ -26,8 +26,16 @@ const content: Record<'fr' | 'en', Solutions> = {
     id: 'solutions',
     kicker: 'Un premier gain concret',
     title: 'Solutions logicielles sur mesure',
-    subtitle: 'Développées avec l’IA, livrées avec toutes les expertises d’un vrai produit logiciel.',
-    promise: 'Un outil sur mesure qui règle un point de friction précis, livré en quelques semaines avec la rigueur d’un produit logiciel.',
+    subtitle: 'Automatiser, gagner en efficience, innover : des outils développés avec l’IA, livrés avec toutes les expertises d’un vrai produit logiciel.',
+    promise: 'Un outil sur mesure qui automatise une tâche répétitive, élimine un point de friction ou ouvre un nouveau service à vos clients, livré en quelques semaines avec la rigueur d’un produit logiciel.',
+    gains: {
+      title: 'Trois gains visés',
+      items: [
+        { icon: 'workflow', title: 'Automatisation', text: 'Les tâches répétitives et les ressaisies disparaissent : factures, rapprochements, transferts de données d’un système à l’autre.' },
+        { icon: 'target', title: 'Efficience opérationnelle', text: 'Vos équipes gagnent des heures chaque semaine, et l’information arrive à temps pour décider.' },
+        { icon: 'rocket', title: 'Innovation', text: 'Un nouveau service pour vos clients, ou un outil qui distingue votre entreprise de ses concurrents.' }
+      ]
+    },
     ai: {
       title: 'L’IA, à deux niveaux',
       items: [
@@ -44,7 +52,7 @@ const content: Record<'fr' | 'en', Solutions> = {
       ]
     },
     examples: {
-      title: 'Exemples',
+      title: 'Exemples d’automatisation et d’outils',
       items: [
         { icon: 'calculator', title: 'Automatiser une tâche comptable répétitive', text: 'Par exemple, la saisie et le rapprochement des factures fournisseurs.' },
         { icon: 'database', title: 'Préparer vos données pour un ERP ou un CRM', text: 'Nettoyer, normaliser et préparer les données avant leur importation.' },
@@ -76,7 +84,7 @@ const content: Record<'fr' | 'en', Solutions> = {
     limits: {
       title: 'Cadre et limites',
       items: [
-        'Des applications de petite taille : de 2 à 6 semaines, à prix fixe.',
+        'Des outils ciblés : de 2 à 6 semaines, à prix fixe.',
         'Au-delà d’environ 40 000 $ ou de 6 semaines, le mandat est découpé en phases ou confié à un partenaire de développement.',
         'Soutien et maintenance mensuels en option, tarif sur demande.',
         'Formation de responsables internes en option : une ou quelques personnes apprennent à utiliser, à faire évoluer et à maintenir l’outil, et à repérer les prochains gains de l’IA. Le but est votre autonomie, pas votre dépendance. Tarif sur demande, ou inclus dans les plus grands projets.',
@@ -92,8 +100,16 @@ const content: Record<'fr' | 'en', Solutions> = {
     id: 'solutions',
     kicker: 'A first concrete gain',
     title: 'Custom Software Solutions',
-    subtitle: 'Built with AI, delivered with every discipline a real software product needs.',
-    promise: 'A custom tool that removes one specific friction point, delivered in weeks with the rigour of a software product.',
+    subtitle: 'Automate, gain efficiency, innovate: tools built with AI, delivered with every discipline a real software product needs.',
+    promise: 'A custom tool that automates a repetitive task, removes a friction point or opens a new service for your customers, delivered in weeks with the rigour of a software product.',
+    gains: {
+      title: 'Three gains we aim for',
+      items: [
+        { icon: 'workflow', title: 'Automation', text: 'Repetitive tasks and re-entry disappear: invoices, reconciliations, data transfers from one system to another.' },
+        { icon: 'target', title: 'Operational efficiency', text: 'Your teams save hours every week, and information arrives in time to decide.' },
+        { icon: 'rocket', title: 'Innovation', text: 'A new service for your customers, or a tool that sets your company apart from its competitors.' }
+      ]
+    },
     ai: {
       title: 'AI, at two levels',
       items: [
@@ -110,7 +126,7 @@ const content: Record<'fr' | 'en', Solutions> = {
       ]
     },
     examples: {
-      title: 'Examples',
+      title: 'Examples of automation and tools',
       items: [
         { icon: 'calculator', title: 'Automate a repetitive accounting task', text: 'For example, entering and reconciling supplier invoices.' },
         { icon: 'database', title: 'Prepare your data for an ERP or CRM', text: 'Clean, normalize and prepare data before it is imported.' },
@@ -142,7 +158,7 @@ const content: Record<'fr' | 'en', Solutions> = {
     limits: {
       title: 'Scope and limits',
       items: [
-        'Small applications only: 2 to 6 weeks, at a fixed price.',
+        'Targeted tools: 2 to 6 weeks, at a fixed price.',
         'Beyond about $40,000 or 6 weeks, the engagement is split into phases or handed to a development partner.',
         'Optional monthly support and maintenance, price on request.',
         'Optional internal champions training: one or a few staff learn to use, evolve and maintain the tool, and to spot the next AI gains. The goal is your autonomy, not dependence on us. Price on request, or included in larger projects.',
