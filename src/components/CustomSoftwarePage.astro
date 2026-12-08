@@ -1,0 +1,178 @@
+---
+// Page « Solutions logicielles sur mesure » / « Custom software solutions » : section déplacée telle quelle de la page PME.
+import Layout from '../layouts/Layout.astro';
+import PageHero from './PageHero.astro';
+import SolutionsSection, { type Solutions } from './SolutionsSection.astro';
+
+interface Props {
+  locale: 'fr' | 'en';
+}
+
+const { locale } = Astro.props;
+
+const meta = {
+  fr: {
+    title: 'Solutions logicielles sur mesure développées avec l’IA | Monessor',
+    description: 'Un outil sur mesure qui règle un point de friction précis, développé avec l’IA et livré en quelques semaines avec la rigueur d’un produit logiciel.'
+  },
+  en: {
+    title: 'Custom software solutions built with AI | Monessor',
+    description: 'A custom tool that removes one specific friction point, built with AI and delivered in a few weeks with the rigour of a software product.'
+  }
+}[locale];
+
+const content: Record<'fr' | 'en', Solutions> = {
+  fr: {
+    id: 'solutions',
+    kicker: 'Un premier gain concret',
+    title: 'Solutions logicielles sur mesure',
+    subtitle: 'Développées avec l’IA, livrées avec toutes les expertises d’un vrai produit logiciel.',
+    promise: 'Un outil sur mesure qui règle un point de friction précis, livré en quelques semaines avec la rigueur d’un produit logiciel.',
+    ai: {
+      title: 'L’IA, à deux niveaux',
+      items: [
+        {
+          icon: 'brain-circuit',
+          title: 'Dans l’outil',
+          text: 'L’outil peut lire des factures, classer des documents, normaliser des données ou répondre aux questions sur les données de votre entreprise.'
+        },
+        {
+          icon: 'rocket',
+          title: 'Pour le construire',
+          text: 'L’IA accélère le développement, ce qui rend un outil sur mesure abordable pour une PME. La rigueur d’ingénierie garde le résultat fiable et facile à maintenir.'
+        }
+      ]
+    },
+    examples: {
+      title: 'Exemples',
+      items: [
+        { icon: 'calculator', title: 'Automatiser une tâche comptable répétitive', text: 'Par exemple, la saisie et le rapprochement des factures fournisseurs.' },
+        { icon: 'database', title: 'Préparer vos données pour un ERP ou un CRM', text: 'Nettoyer, normaliser et préparer les données avant leur importation.' },
+        { icon: 'wrench', title: 'Créer un petit outil interne', text: 'Pour faire gagner du temps à une équipe, ou distinguer votre entreprise auprès de ses clients.' },
+        { icon: 'puzzle', title: 'Ajouter une extension à votre ERP ou CRM', text: 'Par exemple, un calcul de soumission ou un rapport qui manque.' },
+        { icon: 'list-checks', title: 'Fabrication', text: 'Suivre la production, préparer les soumissions ou numériser les bons de travail.' }
+      ]
+    },
+    included: {
+      title: 'La rigueur, sans angle mort',
+      items: [
+        { icon: 'target', title: 'Un gain mesuré avant de coder', text: 'Une courte étape de cadrage de 2 à 3 jours, toujours incluse, précise le point de friction et mesure le gain attendu avant tout développement.' },
+        { icon: 'lock', title: 'Sécurité et renseignements personnels dès la conception', text: 'Les accès, les données et la conformité à la Loi 25 sont traités dès le départ, pas après coup.' },
+        { icon: 'file-text', title: 'Tests, documentation et transfert', text: 'Le code est testé et documenté, puis remis à votre équipe, avec la possibilité de former des responsables internes.' },
+        { icon: 'key-round', title: 'Votre code, vos données', text: 'Le code et les données vous appartiennent et sont hébergés dans votre environnement.' }
+      ]
+    },
+    disciplines: {
+      title: 'Toutes les expertises d’un vrai produit logiciel',
+      intro: 'Un outil fiable exige plus que du code. Une seule personne responsable couvre ici chacune des expertises :',
+      items: [
+        { icon: 'layers', title: 'Intégration à vos systèmes', text: 'Architecture de solution : l’outil s’intègre à vos systèmes existants et reste disponible, rapide et sûr à mesure que l’entreprise grandit.' },
+        { icon: 'code', title: 'Développement logiciel', text: 'Un code testé, lisible et documenté.' },
+        { icon: 'workflow', title: 'Mise en service et suivi', text: 'DevOps : le déploiement, la surveillance et les sauvegardes, dès le premier jour.' },
+        { icon: 'users', title: 'Expérience utilisateur', text: 'Par le fondateur du centre d’excellence en expérience utilisateur d’un chef de file des marchés financiers canadiens : un outil que les équipes adoptent.' },
+        { icon: 'shield-check', title: 'Gouvernance TI et cybersécurité', text: 'Par un ancien directeur TI : les accès, les données et les risques restent sous contrôle.' }
+      ]
+    },
+    limits: {
+      title: 'Cadre et limites',
+      items: [
+        'Des applications de petite taille : de 2 à 6 semaines, à prix fixe.',
+        'Au-delà d’environ 40 000 $ ou de 6 semaines, le mandat est découpé en phases ou confié à un partenaire de développement.',
+        'Soutien et maintenance mensuels en option, tarif sur demande.',
+        'Formation de responsables internes en option : une ou quelques personnes apprennent à utiliser, à faire évoluer et à maintenir l’outil, et à repérer les prochains gains de l’IA. Le but est votre autonomie, pas votre dépendance. Tarif sur demande, ou inclus dans les plus grands projets.',
+        'Monessor ne revend aucun logiciel et ne touche aucune commission : les outils tiers sont choisis pour vous et à votre nom.'
+      ]
+    },
+    strategy: {
+      text: 'Votre stratégie IA se définit dans l’Audit TI complet, qui chiffre les usages de l’IA les plus rentables et les place dans un plan priorisé. Cette offre en livre un élément, ou règle directement un point de friction que vous connaissez déjà.',
+      link: { label: 'L’Audit TI complet →', href: '/fr/services/pme/#diagnostic' }
+    }
+  },
+  en: {
+    id: 'solutions',
+    kicker: 'A first concrete gain',
+    title: 'Custom Software Solutions',
+    subtitle: 'Built with AI, delivered with every discipline a real software product needs.',
+    promise: 'A custom tool that removes one specific friction point, delivered in weeks with the rigour of a software product.',
+    ai: {
+      title: 'AI, at two levels',
+      items: [
+        {
+          icon: 'brain-circuit',
+          title: 'In the tool',
+          text: 'The tool can read invoices, classify documents, normalize data or answer questions about your company’s data.'
+        },
+        {
+          icon: 'rocket',
+          title: 'To build it',
+          text: 'AI speeds up development, which makes a custom tool affordable for an SME. Engineering rigour keeps the result reliable and easy to maintain.'
+        }
+      ]
+    },
+    examples: {
+      title: 'Examples',
+      items: [
+        { icon: 'calculator', title: 'Automate a repetitive accounting task', text: 'For example, entering and reconciling supplier invoices.' },
+        { icon: 'database', title: 'Prepare your data for an ERP or CRM', text: 'Clean, normalize and prepare data before it is imported.' },
+        { icon: 'wrench', title: 'Build a small internal tool', text: 'To save a team time, or to set your company apart with its clients.' },
+        { icon: 'puzzle', title: 'Add an extension to your ERP or CRM', text: 'For example, a quote calculation or a missing report.' },
+        { icon: 'list-checks', title: 'Manufacturing', text: 'Track production, prepare quotes or digitize work orders.' }
+      ]
+    },
+    included: {
+      title: 'The rigour, with no blind spots',
+      items: [
+        { icon: 'target', title: 'A measured gain before any code', text: 'A short 2-to-3-day scoping step, always included, pins down the friction point and measures the expected gain before any development.' },
+        { icon: 'lock', title: 'Security and personal information by design', text: 'Access, data and compliance with Quebec’s Law 25 are handled from the start, not as an afterthought.' },
+        { icon: 'file-text', title: 'Tests, documentation and handover', text: 'The code is tested and documented, then handed over to your team, with the option to train internal champions.' },
+        { icon: 'key-round', title: 'Your code, your data', text: 'The code and the data belong to you and are hosted in your environment.' }
+      ]
+    },
+    disciplines: {
+      title: 'Every discipline of a real software product',
+      intro: 'A reliable tool takes more than code. Here, one accountable person covers each discipline:',
+      items: [
+        { icon: 'layers', title: 'Fits your systems', text: 'Solution architecture: the tool integrates with your existing systems and stays available, fast and secure as the company grows.' },
+        { icon: 'code', title: 'Software development', text: 'Tested, readable and documented code.' },
+        { icon: 'workflow', title: 'Deployment and monitoring', text: 'DevOps: deployment, monitoring and backups from day one.' },
+        { icon: 'users', title: 'User experience', text: 'By the founder of the user experience centre of excellence at a leading Canadian capital markets organization: a tool teams actually adopt.' },
+        { icon: 'shield-check', title: 'IT governance and cybersecurity', text: 'By a former IT director: access, data and risks stay under control.' }
+      ]
+    },
+    limits: {
+      title: 'Scope and limits',
+      items: [
+        'Small applications only: 2 to 6 weeks, at a fixed price.',
+        'Beyond about $40,000 or 6 weeks, the engagement is split into phases or handed to a development partner.',
+        'Optional monthly support and maintenance, price on request.',
+        'Optional internal champions training: one or a few staff learn to use, evolve and maintain the tool, and to spot the next AI gains. The goal is your autonomy, not dependence on us. Price on request, or included in larger projects.',
+        'Monessor resells no software and takes no commission: third-party tools are chosen for you and in your name.'
+      ]
+    },
+    strategy: {
+      text: 'Your AI strategy is set in the Full IT Audit, which costs out the most profitable uses of AI and places them in a prioritized plan. This offer delivers one item of that plan, or directly removes a friction point you already know.',
+      link: { label: 'The Full IT Audit →', href: '/en/services/sme/#diagnostic' }
+    }
+  }
+};
+const solutions = content[locale];
+
+const url = locale === 'fr' ? 'https://www.monessor.com/fr/services/solutions-sur-mesure/' : 'https://www.monessor.com/en/services/custom-software/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: solutions.title,
+  url,
+  provider: { '@id': 'https://www.monessor.com/#organisation' },
+  areaServed: { '@type': 'Country', name: 'Canada' },
+  availableLanguage: ['fr', 'en']
+};
+---
+
+<Layout locale={locale} title={meta.title} description={meta.description} meeting="pme">
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <PageHero locale={locale} kicker={solutions.kicker} title={solutions.title} lead={solutions.subtitle} />
+  <SolutionsSection locale={locale} solutions={solutions} headless />
+</Layout>

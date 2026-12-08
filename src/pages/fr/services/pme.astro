@@ -103,6 +103,7 @@ const jsonLd = {
   }}
   offer={{
     id: 'diagnostic',
+    detailsId: 'detail-audit',
     kicker: 'Point de départ',
     title: 'Deux façons de commencer',
     lead: 'Un premier regard pour savoir où vous en êtes, ou un audit complet pour savoir quoi faire, dans quel ordre et pour quel rendement. Dans les deux cas, nous partons de vos vrais systèmes et de vos vrais contrats, pas d’une autoévaluation.',
@@ -120,6 +121,7 @@ const jsonLd = {
         meta: '4 à 6 semaines',
         text: 'Toutes les fonctions de l’entreprise passées en revue, les contrôles essentiels vérifiés, les usages de l’IA chiffrés et un plan sur 18 mois.',
         price: '24 750 $, prix fixe',
+        detailLabel: 'Voir le détail de l’Audit ↓',
         scope: 'Pour un site, jusqu’à 10 systèmes, 5 entrevues et 2 processus approfondis. Votre situation est différente ? Nous ajustons la portée avant de commencer.'
       }
     ],
@@ -192,116 +194,23 @@ const jsonLd = {
         title: 'Vous êtes accompagné',
         text: 'Alex Turcotte siège avec votre direction, environ une journée par semaine, pilote l’exécution et vous tient bien informé de la progression.',
         offer: 'Direction TI à temps partagé, dès 8 000 $ par mois.',
-        links: []
+        links: [{ label: 'La direction TI à temps partagé →', href: '/fr/services/direction-ti/', event: 'Rhythm Card Clicked | Fractional IT' }]
       },
       {
         title: 'Nous le faisons pour vous',
         text: 'Nous menons le projet : une solution logicielle sur mesure, ou un mandat ciblé comme le choix d’un logiciel central ou l’évaluation technologique avant une vente.',
         links: [
-          { label: 'Solutions logicielles sur mesure', href: '#solutions' },
-          { label: 'Mandats ciblés et situations critiques', href: '#expertise-complementaire' }
+          { label: 'Solutions logicielles sur mesure →', href: '/fr/services/solutions-sur-mesure/', event: 'Rhythm Card Clicked | Custom Software' },
+          { label: 'Mandats ciblés et situations critiques →', href: '/fr/services/mandats-cibles/', event: 'Rhythm Card Clicked | Targeted Engagements' }
         ]
       }
     ],
     delivery: 'Chaque mandat est dirigé personnellement par Alex Turcotte, associé directeur.'
   }}
-  solutions={{
-    id: 'solutions',
-    kicker: 'Un premier gain concret',
-    title: 'Solutions logicielles sur mesure',
-    subtitle: 'Développées avec l’IA, livrées avec toutes les expertises d’un vrai produit logiciel.',
-    promise: 'Un outil sur mesure qui règle un point de friction précis, livré en quelques semaines avec la rigueur d’un produit logiciel.',
-    ai: {
-      title: 'L’IA, à deux niveaux',
-      items: [
-        {
-          icon: 'brain-circuit',
-          title: 'Dans l’outil',
-          text: 'L’outil peut lire des factures, classer des documents, normaliser des données ou répondre aux questions sur les données de votre entreprise.'
-        },
-        {
-          icon: 'rocket',
-          title: 'Pour le construire',
-          text: 'L’IA accélère le développement, ce qui rend un outil sur mesure abordable pour une PME. La rigueur d’ingénierie garde le résultat fiable et facile à maintenir.'
-        }
-      ]
-    },
-    examples: {
-      title: 'Exemples',
-      items: [
-        { icon: 'calculator', title: 'Automatiser une tâche comptable répétitive', text: 'Par exemple, la saisie et le rapprochement des factures fournisseurs.' },
-        { icon: 'database', title: 'Préparer vos données pour un ERP ou un CRM', text: 'Nettoyer, normaliser et préparer les données avant leur importation.' },
-        { icon: 'wrench', title: 'Créer un petit outil interne', text: 'Pour faire gagner du temps à une équipe, ou distinguer votre entreprise auprès de ses clients.' },
-        { icon: 'puzzle', title: 'Ajouter une extension à votre ERP ou CRM', text: 'Par exemple, un calcul de soumission ou un rapport qui manque.' },
-        { icon: 'list-checks', title: 'Fabrication', text: 'Suivre la production, préparer les soumissions ou numériser les bons de travail.' }
-      ]
-    },
-    included: {
-      title: 'La rigueur, sans angle mort',
-      items: [
-        { icon: 'target', title: 'Un gain mesuré avant de coder', text: 'Une courte étape de cadrage de 2 à 3 jours, toujours incluse, précise le point de friction et mesure le gain attendu avant tout développement.' },
-        { icon: 'lock', title: 'Sécurité et renseignements personnels dès la conception', text: 'Les accès, les données et la conformité à la Loi 25 sont traités dès le départ, pas après coup.' },
-        { icon: 'file-text', title: 'Tests, documentation et transfert', text: 'Le code est testé et documenté, puis remis à votre équipe, avec la possibilité de former des responsables internes.' },
-        { icon: 'key-round', title: 'Votre code, vos données', text: 'Le code et les données vous appartiennent et sont hébergés dans votre environnement.' }
-      ]
-    },
-    disciplines: {
-      title: 'Toutes les expertises d’un vrai produit logiciel',
-      intro: 'Un outil fiable exige plus que du code. Une seule personne responsable couvre ici chacune des expertises :',
-      items: [
-        { icon: 'layers', title: 'Intégration à vos systèmes', text: 'Architecture de solution : l’outil s’intègre à vos systèmes existants et reste disponible, rapide et sûr à mesure que l’entreprise grandit.' },
-        { icon: 'code', title: 'Développement logiciel', text: 'Un code testé, lisible et documenté.' },
-        { icon: 'workflow', title: 'Mise en service et suivi', text: 'DevOps : le déploiement, la surveillance et les sauvegardes, dès le premier jour.' },
-        { icon: 'users', title: 'Expérience utilisateur', text: 'Par le fondateur du centre d’excellence en expérience utilisateur d’un chef de file des marchés financiers canadiens : un outil que les équipes adoptent.' },
-        { icon: 'shield-check', title: 'Gouvernance TI et cybersécurité', text: 'Par un ancien directeur TI : les accès, les données et les risques restent sous contrôle.' }
-      ]
-    },
-    limits: {
-      title: 'Cadre et limites',
-      items: [
-        'Des applications de petite taille : de 2 à 6 semaines, à prix fixe.',
-        'Au-delà d’environ 40 000 $ ou de 6 semaines, le mandat est découpé en phases ou confié à un partenaire de développement.',
-        'Soutien et maintenance mensuels en option, tarif sur demande.',
-        'Formation de responsables internes en option : une ou quelques personnes apprennent à utiliser, à faire évoluer et à maintenir l’outil, et à repérer les prochains gains de l’IA. Le but est votre autonomie, pas votre dépendance. Tarif sur demande, ou inclus dans les plus grands projets.',
-        'Monessor ne revend aucun logiciel et ne touche aucune commission : les outils tiers sont choisis pour vous et à votre nom.'
-      ]
-    },
-    strategy: {
-      text: 'Votre stratégie IA se définit dans l’Audit TI complet, qui chiffre les usages de l’IA les plus rentables et les place dans un plan priorisé. Cette offre en livre un élément, ou règle directement un point de friction que vous connaissez déjà.',
-      link: { label: 'L’Audit TI complet ↑', href: '#diagnostic' }
-    }
-  }}
   note={{
     id: 'essor',
     title: 'Aide financière possible',
     text: 'Le Bilan de santé TI et l’Audit TI complet ne sont pas financés par le programme ESSOR d’Investissement Québec, mais ils peuvent servir à définir un projet qui l’est. Selon le projet, une étude de faisabilité, un diagnostic et plan numérique complet ou la mise en œuvre de ce plan peut être admissible, avec un remboursement jusqu’à 50 % des dépenses admissibles. La demande doit être déposée avant le début du mandat, l’acceptation n’est pas garantie et le programme prend fin le 31 mars 2027. Nous pouvons vous aider à évaluer si votre projet s’y prête.'
-  }}
-  expertise={{
-    id: 'expertise-complementaire',
-    title: 'Mandats ciblés et situations critiques',
-    note: 'Ces mandats peuvent se faire à prix fixe, ou dans le cadre d’un accompagnement continu.',
-    items: [
-      {
-        icon: 'list-checks',
-        title: 'Choix et arbitrage d’un logiciel central (ERP, CRM)',
-        text: 'Analyse neutre de vos besoins, cahier des charges, conduite de l’appel d’offres et négociation, à l’abri de la pression des revendeurs.'
-      },
-      {
-        icon: 'brain-circuit',
-        title: 'Sélection indépendante de partenaires en IA',
-        text: 'Évaluation de vos données et des usages de l’IA les plus rentables, pour retenir les bons partenaires sans céder aux promesses irréalistes.'
-      },
-      {
-        icon: 'search-check',
-        title: 'Évaluation technologique avant une vente, une acquisition ou une relève',
-        text: 'La valeur réelle des actifs numériques, la stabilité des systèmes et ce qu’il faudra réinvestir pour les remettre à niveau, pour sécuriser la transaction.'
-      },
-      {
-        icon: 'key-round',
-        title: 'Reprise de contrôle face à la dépendance technologique',
-        text: 'Récupération des accès, du code source et des données, pour préserver votre liberté de choix face à vos fournisseurs.'
-      }
-    ]
   }}
   insights={{ title: 'Analyses liées', keys: ['sme-technology-strategy', 'replatforming-fable'], allLabel: 'Explorer toutes les analyses' }}
   neutrality={{
@@ -316,4 +225,5 @@ const jsonLd = {
     label: 'Découvrir la Revue de gouvernance TI →',
     href: '/fr/services/finance-reglementee/'
   }}
+  anchorRedirects={{ '#solutions': '/fr/services/solutions-sur-mesure/', '#expertise-complementaire': '/fr/services/mandats-cibles/', '#approche': '#facons' }}
 />

@@ -1,0 +1,128 @@
+---
+// Section « Solutions logicielles sur mesure » : contenu de la page /fr/services/solutions-sur-mesure/ et /en/services/custom-software/.
+import ContactCta from './ContactCta.astro';
+import Icon from './Icon.astro';
+import { meetingUrl, meetingLabel as bookingLabel } from '../utils/tracking';
+
+type IconName = Parameters<typeof Icon>[0]['name'];
+type Item = { icon?: IconName; title: string; text: string };
+
+export interface Solutions {
+  id: string;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  promise: string;
+  price?: string;
+  ai: { title: string; items: Item[] };
+  examples: { title: string; items: Item[] };
+  included: { title: string; items: Item[] };
+  disciplines: { title: string; intro: string; items: Item[] };
+  limits: { title: string; items: string[] };
+  strategy: { text: string; link: { label: string; href: string } };
+}
+
+interface Props {
+  locale: 'fr' | 'en';
+  solutions: Solutions;
+  /** Fond de la section et fond contraire des cartes. */
+  shadeClass?: string;
+  altClass?: string;
+  /** Sans kicker, titre ni sous-titre : ils sont déjà dans le héros de la page. */
+  headless?: boolean;
+}
+
+const { locale, solutions, shadeClass = 'bg-light', altClass = 'bg-white', headless = false } = Astro.props;
+const container = 'mx-auto max-w-7xl px-6 lg:px-8';
+const meetingLabel = bookingLabel(locale);
+const meetingHref = meetingUrl(locale);
+---
+
+<section class={`${shadeClass} py-20 text-ink`} id={solutions.id}>
+  <div class={container}>
+    {!headless && (
+      <>
+        <p class="home-kicker text-teal">{solutions.kicker}</p>
+        <h2 class="home-h2">{solutions.title}</h2>
+        <p class="mt-3 max-w-3xl text-lg font-semibold leading-relaxed text-teal">{solutions.subtitle}</p>
+      </>
+    )}
+    <p class={`${headless ? '' : 'mt-4 '}max-w-3xl text-lg leading-relaxed`}>{solutions.promise}</p>
+    {solutions.price && <p class="mt-4 font-semibold text-teal">{solutions.price}</p>}
+
+    <div class="mt-14"><h3 class="offer-h3">{solutions.ai.title}</h3></div>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {solutions.ai.items.map((item) => (
+        <article class={`rounded-2xl border border-slate-200 ${altClass} p-6`}>
+          {item.icon && <Icon name={item.icon} size={28} class="text-teal" />}
+          <h4 class="home-h3 mt-4">{item.title}</h4>
+          <p class="mt-2 leading-relaxed">{item.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-14"><h3 class="offer-h3">{solutions.examples.title}</h3></div>
+    <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      {solutions.examples.items.map((item) => (
+        <div class="flex gap-4">
+          <span class={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${altClass} text-teal`}>
+            {item.icon && <Icon name={item.icon} size={22} />}
+          </span>
+          <div>
+            <h4 class="home-h3">{item.title}</h4>
+            <p class="mt-2 leading-relaxed">{item.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14"><h3 class="offer-h3">{solutions.included.title}</h3></div>
+    <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      {solutions.included.items.map((item) => (
+        <div class="flex gap-4">
+          <span class={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${altClass} text-teal`}>
+            {item.icon && <Icon name={item.icon} size={22} />}
+          </span>
+          <div>
+            <h4 class="home-h3">{item.title}</h4>
+            <p class="mt-2 leading-relaxed">{item.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-14"><h3 class="offer-h3">{solutions.disciplines.title}</h3></div>
+    <p class="mt-3 max-w-3xl leading-relaxed">{solutions.disciplines.intro}</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {solutions.disciplines.items.map((item) => (
+        <article class={`rounded-2xl border border-slate-200 ${altClass} p-6`}>
+          {item.icon && <Icon name={item.icon} size={28} class="text-teal" />}
+          <h4 class="home-h3 mt-4">{item.title}</h4>
+          <p class="mt-2 leading-relaxed">{item.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h3 class="offer-h3">{solutions.limits.title}</h3>
+        <ul class="mt-4 space-y-3">
+          {solutions.limits.items.map((line) => (
+            <li class="flex gap-3 leading-relaxed">
+              <span class="mt-2.5 h-px w-4 shrink-0 bg-coral" aria-hidden="true"></span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside class={`self-start rounded-2xl border border-slate-200 border-l-4 border-l-coral ${altClass} p-6`}>
+        <p class="leading-relaxed">{solutions.strategy.text}</p>
+        <a class="mt-3 inline-block font-semibold text-teal underline underline-offset-4" href={solutions.strategy.link.href}>{solutions.strategy.link.label}</a>
+      </aside>
+    </div>
+
+    <div class="mt-10">
+      <ContactCta href={meetingHref} label={meetingLabel} className="btn" />
+    </div>
+  </div>
+</section>

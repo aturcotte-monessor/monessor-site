@@ -1,0 +1,117 @@
+---
+// Page « Mandats ciblés et situations critiques » / « Targeted engagements and critical situations » :
+// les quatre cartes déplacées de la page PME, avec un chapeau et un bouton de réservation.
+import Layout from '../layouts/Layout.astro';
+import PageHero from './PageHero.astro';
+import ContactCta from './ContactCta.astro';
+import Icon from './Icon.astro';
+import { meetingUrl, meetingLabel } from '../utils/tracking';
+
+type IconName = Parameters<typeof Icon>[0]['name'];
+
+interface Props {
+  locale: 'fr' | 'en';
+}
+
+const { locale } = Astro.props;
+const container = 'mx-auto max-w-7xl px-6 lg:px-8';
+
+const t = {
+  fr: {
+    title: 'Mandats ciblés et situations critiques en TI | Monessor',
+    description: 'Choix d’un logiciel central, sélection de partenaires en IA, évaluation technologique avant une vente, reprise de contrôle face à un fournisseur : un dossier mené du début à la fin.',
+    kicker: 'PME',
+    heading: 'Mandats ciblés et situations critiques',
+    lead: 'Une décision lourde, une transaction ou une dépendance qui vous inquiète ? Nous menons le dossier du début à la fin, de façon indépendante.',
+    note: 'Ces mandats peuvent se faire à prix fixe, ou dans le cadre d’un accompagnement continu.',
+    items: [
+    {
+      icon: 'list-checks',
+      title: 'Choix et arbitrage d’un logiciel central (ERP, CRM)',
+      text: 'Analyse neutre de vos besoins, cahier des charges, conduite de l’appel d’offres et négociation, à l’abri de la pression des revendeurs.'
+    },
+    {
+      icon: 'brain-circuit',
+      title: 'Sélection indépendante de partenaires en IA',
+      text: 'Évaluation de vos données et des usages de l’IA les plus rentables, pour retenir les bons partenaires sans céder aux promesses irréalistes.'
+    },
+    {
+      icon: 'search-check',
+      title: 'Évaluation technologique avant une vente, une acquisition ou une relève',
+      text: 'La valeur réelle des actifs numériques, la stabilité des systèmes et ce qu’il faudra réinvestir pour les remettre à niveau, pour sécuriser la transaction.'
+    },
+    {
+      icon: 'key-round',
+      title: 'Reprise de contrôle face à la dépendance technologique',
+      text: 'Récupération des accès, du code source et des données, pour préserver votre liberté de choix face à vos fournisseurs.'
+    }
+    ] as { icon: IconName; title: string; text: string }[]
+  },
+  en: {
+    title: 'Targeted IT engagements and critical situations | Monessor',
+    description: 'Choosing a core system, selecting AI partners, a technology assessment before a sale, regaining control from a vendor: a file handled from start to finish.',
+    kicker: 'SMEs',
+    heading: 'Targeted engagements and critical situations',
+    lead: 'A major decision, a transaction or a dependency that worries you? We handle the file from start to finish, independently.',
+    note: 'These engagements can be done at a fixed price or as part of ongoing support.',
+    items: [
+    {
+      icon: 'list-checks',
+      title: 'Core software selection (ERP, CRM)',
+      text: 'A neutral assessment of your needs, requirements, a managed tender and negotiation, shielded from reseller pressure.'
+    },
+    {
+      icon: 'brain-circuit',
+      title: 'Independent selection of AI partners',
+      text: 'An assessment of your data and the most profitable uses of AI, to choose the right partners without buying into unrealistic promises.'
+    },
+    {
+      icon: 'search-check',
+      title: 'Technology assessment before a sale, acquisition or succession',
+      text: 'The real value of digital assets, the stability of systems and what it will take to bring them up to standard, to secure the transaction.'
+    },
+    {
+      icon: 'key-round',
+      title: 'Regaining control from technology dependence',
+      text: 'Recovering access, source code and data, so you keep your freedom of choice with your vendors.'
+    }
+    ] as { icon: IconName; title: string; text: string }[]
+  }
+}[locale];
+
+const url = locale === 'fr' ? 'https://www.monessor.com/fr/services/mandats-cibles/' : 'https://www.monessor.com/en/services/targeted-engagements/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: t.heading,
+  url,
+  provider: { '@id': 'https://www.monessor.com/#organisation' },
+  areaServed: { '@type': 'Country', name: 'Canada' },
+  availableLanguage: ['fr', 'en']
+};
+---
+
+<Layout locale={locale} title={t.title} description={t.description} meeting="pme">
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <PageHero locale={locale} kicker={t.kicker} title={t.heading} lead={t.lead} />
+
+  <section class="bg-light py-20 text-ink">
+    <div class={container}>
+      <div class="grid gap-4 md:grid-cols-2">
+        {t.items.map((item) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-6">
+            <Icon name={item.icon} size={28} class="text-teal" />
+            <h2 class="home-h3 mt-4">{item.title}</h2>
+            <p class="mt-2 leading-relaxed">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 max-w-4xl leading-relaxed">{t.note}</p>
+      <div class="mt-8">
+        <ContactCta href={meetingUrl(locale)} label={meetingLabel(locale)} className="btn" />
+      </div>
+    </div>
+  </section>
+</Layout>

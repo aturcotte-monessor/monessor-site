@@ -21,29 +21,36 @@ const switchPath = switchHref ?? (await getAlternatePath(pathname, isFr ? 'en' :
 const meetingLabel = bookingLabel(locale);
 const meetingHref = meetingUrl(locale);
 
-const serviceLinks = isFr
+// Menu Services en deux groupes : PME (point de départ, puis les trois pages de service) et services financiers réglementés.
+const serviceGroups = isFr
   ? [
       {
-        href: '/fr/services/pme/',
         label: 'PME',
-        description: 'CTO à temps partagé, Transformation numérique & IA'
+        links: [
+          { href: '/fr/services/pme/', label: 'Par où commencer' },
+          { href: '/fr/services/direction-ti/', label: 'Direction TI à temps partagé' },
+          { href: '/fr/services/solutions-sur-mesure/', label: 'Solutions logicielles sur mesure' },
+          { href: '/fr/services/mandats-cibles/', label: 'Mandats ciblés et situations critiques' }
+        ]
       },
       {
-        href: '/fr/services/finance-reglementee/',
         label: 'Services financiers réglementés',
-        description: 'Gouvernance TI & Conformité BSIF/OSFI'
+        links: [{ href: '/fr/services/finance-reglementee/', label: 'Revue de gouvernance TI' }]
       }
     ]
   : [
       {
-        href: '/en/services/sme/',
         label: 'SMEs',
-        description: 'Fractional CTO, Digital Transformation & AI'
+        links: [
+          { href: '/en/services/sme/', label: 'Where to start' },
+          { href: '/en/services/fractional-it/', label: 'Fractional IT leadership' },
+          { href: '/en/services/custom-software/', label: 'Custom software solutions' },
+          { href: '/en/services/targeted-engagements/', label: 'Targeted engagements and critical situations' }
+        ]
       },
       {
-        href: '/en/services/regulated-finance/',
-        label: 'Regulated Financial Services',
-        description: 'IT Governance & OSFI Compliance'
+        label: 'Regulated financial services',
+        links: [{ href: '/en/services/regulated-finance/', label: 'IT Governance Review' }]
       }
     ];
 
@@ -84,14 +91,14 @@ const sectionLinks = isFr
         <div id="mobile-menu-panel" class="absolute right-0 mt-3 w-72 max-w-[calc(100vw-48px)] rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
           <div class="flex flex-col text-[15px] text-ink">
             <p class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">{servicesLabel}</p>
-            <div class="mb-1 flex flex-col">
-              {serviceLinks.map((link) => (
-                <a href={link.href} class="flex min-h-11 flex-col justify-center rounded-md px-3 py-2 hover:bg-light hover:no-underline">
-                  <span class="block font-medium text-teal">{link.label}</span>
-                  <span class="block text-xs text-slate-600">{link.description}</span>
-                </a>
-              ))}
-            </div>
+            {serviceGroups.map((group) => (
+              <div class="mb-1 flex flex-col">
+                <p class="px-3 pt-2 text-sm font-semibold text-ink">{group.label}</p>
+                {group.links.map((link) => (
+                  <a href={link.href} class="flex min-h-11 items-center rounded-md px-3 pl-5 font-medium text-teal hover:bg-light hover:no-underline">{link.label}</a>
+                ))}
+              </div>
+            ))}
             <hr class="my-1 border-slate-200" />
             {sectionLinks.map((link) => (
               <a href={link.href} class="flex min-h-11 items-center rounded-md px-3 hover:bg-light hover:text-teal">{link.label}</a>
@@ -122,13 +129,15 @@ const sectionLinks = isFr
           </button>
           <div
             id="services-menu-desktop"
-            class="hidden absolute left-0 top-full w-72 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
+            class="hidden absolute left-0 top-full w-80 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
           >
-            {serviceLinks.map((link) => (
-              <a href={link.href} class="block min-h-11 rounded-lg px-3 py-2 hover:bg-light hover:no-underline">
-                <span class="block font-semibold text-teal">{link.label}</span>
-                <span class="block text-xs text-slate-600">{link.description}</span>
-              </a>
+            {serviceGroups.map((group, index) => (
+              <div class={index > 0 ? 'mt-1 border-t border-slate-200 pt-1' : ''}>
+                <p class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">{group.label}</p>
+                {group.links.map((link) => (
+                  <a href={link.href} class="flex min-h-11 items-center rounded-lg px-3 py-2 font-semibold text-teal hover:bg-light hover:no-underline">{link.label}</a>
+                ))}
+              </div>
             ))}
           </div>
         </div>

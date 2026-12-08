@@ -103,6 +103,7 @@ const jsonLd = {
   }}
   offer={{
     id: 'diagnostic',
+    detailsId: 'detail-audit',
     kicker: 'Starting point',
     title: 'Two ways to start',
     lead: 'A first look to know where you stand, or a full audit to know what to do, in what order and for what return. Either way, we start from your actual systems and your actual contracts, not from a self-assessment.',
@@ -120,6 +121,7 @@ const jsonLd = {
         meta: '4 to 6 weeks',
         text: 'Every business function reviewed, key controls verified, AI use cases costed and an 18-month plan.',
         price: '$24,750, fixed price',
+        detailLabel: 'See what the Audit covers ↓',
         scope: 'For one site, up to 10 systems, 5 interviews and 2 processes in depth. Different situation? We adjust the scope before we start.'
       }
     ],
@@ -192,116 +194,23 @@ const jsonLd = {
         title: 'You are supported',
         text: 'Alex Turcotte sits with your leadership team, about one day a week, steers execution and keeps you well informed of progress.',
         offer: 'Fractional IT leadership, from $8,000 a month.',
-        links: []
+        links: [{ label: 'Fractional IT leadership →', href: '/en/services/fractional-it/', event: 'Rhythm Card Clicked | Fractional IT' }]
       },
       {
         title: 'We do it for you',
         text: 'We run the project: a custom software solution, or a targeted engagement such as choosing a core system or a technology assessment before a sale.',
         links: [
-          { label: 'Custom software solutions', href: '#solutions' },
-          { label: 'Targeted engagements and critical situations', href: '#expertise-complementaire' }
+          { label: 'Custom software solutions →', href: '/en/services/custom-software/', event: 'Rhythm Card Clicked | Custom Software' },
+          { label: 'Targeted engagements and critical situations →', href: '/en/services/targeted-engagements/', event: 'Rhythm Card Clicked | Targeted Engagements' }
         ]
       }
     ],
     delivery: 'Every engagement is led personally by Alex Turcotte, Managing Partner.'
   }}
-  solutions={{
-    id: 'solutions',
-    kicker: 'A first concrete gain',
-    title: 'Custom Software Solutions',
-    subtitle: 'Built with AI, delivered with every discipline a real software product needs.',
-    promise: 'A custom tool that removes one specific friction point, delivered in weeks with the rigour of a software product.',
-    ai: {
-      title: 'AI, at two levels',
-      items: [
-        {
-          icon: 'brain-circuit',
-          title: 'In the tool',
-          text: 'The tool can read invoices, classify documents, normalize data or answer questions about your company’s data.'
-        },
-        {
-          icon: 'rocket',
-          title: 'To build it',
-          text: 'AI speeds up development, which makes a custom tool affordable for an SME. Engineering rigour keeps the result reliable and easy to maintain.'
-        }
-      ]
-    },
-    examples: {
-      title: 'Examples',
-      items: [
-        { icon: 'calculator', title: 'Automate a repetitive accounting task', text: 'For example, entering and reconciling supplier invoices.' },
-        { icon: 'database', title: 'Prepare your data for an ERP or CRM', text: 'Clean, normalize and prepare data before it is imported.' },
-        { icon: 'wrench', title: 'Build a small internal tool', text: 'To save a team time, or to set your company apart with its clients.' },
-        { icon: 'puzzle', title: 'Add an extension to your ERP or CRM', text: 'For example, a quote calculation or a missing report.' },
-        { icon: 'list-checks', title: 'Manufacturing', text: 'Track production, prepare quotes or digitize work orders.' }
-      ]
-    },
-    included: {
-      title: 'The rigour, with no blind spots',
-      items: [
-        { icon: 'target', title: 'A measured gain before any code', text: 'A short 2-to-3-day scoping step, always included, pins down the friction point and measures the expected gain before any development.' },
-        { icon: 'lock', title: 'Security and personal information by design', text: 'Access, data and compliance with Quebec’s Law 25 are handled from the start, not as an afterthought.' },
-        { icon: 'file-text', title: 'Tests, documentation and handover', text: 'The code is tested and documented, then handed over to your team, with the option to train internal champions.' },
-        { icon: 'key-round', title: 'Your code, your data', text: 'The code and the data belong to you and are hosted in your environment.' }
-      ]
-    },
-    disciplines: {
-      title: 'Every discipline of a real software product',
-      intro: 'A reliable tool takes more than code. Here, one accountable person covers each discipline:',
-      items: [
-        { icon: 'layers', title: 'Fits your systems', text: 'Solution architecture: the tool integrates with your existing systems and stays available, fast and secure as the company grows.' },
-        { icon: 'code', title: 'Software development', text: 'Tested, readable and documented code.' },
-        { icon: 'workflow', title: 'Deployment and monitoring', text: 'DevOps: deployment, monitoring and backups from day one.' },
-        { icon: 'users', title: 'User experience', text: 'By the founder of the user experience centre of excellence at a leading Canadian capital markets organization: a tool teams actually adopt.' },
-        { icon: 'shield-check', title: 'IT governance and cybersecurity', text: 'By a former IT director: access, data and risks stay under control.' }
-      ]
-    },
-    limits: {
-      title: 'Scope and limits',
-      items: [
-        'Small applications only: 2 to 6 weeks, at a fixed price.',
-        'Beyond about $40,000 or 6 weeks, the engagement is split into phases or handed to a development partner.',
-        'Optional monthly support and maintenance, price on request.',
-        'Optional internal champions training: one or a few staff learn to use, evolve and maintain the tool, and to spot the next AI gains. The goal is your autonomy, not dependence on us. Price on request, or included in larger projects.',
-        'Monessor resells no software and takes no commission: third-party tools are chosen for you and in your name.'
-      ]
-    },
-    strategy: {
-      text: 'Your AI strategy is set in the Full IT Audit, which costs out the most profitable uses of AI and places them in a prioritized plan. This offer delivers one item of that plan, or directly removes a friction point you already know.',
-      link: { label: 'The Full IT Audit ↑', href: '#diagnostic' }
-    }
-  }}
   note={{
     id: 'essor',
     title: 'Possible financial assistance',
     text: 'The IT Health Check and the Full IT Audit are not funded by Investissement Québec’s ESSOR program, but they can help define a project that is. Depending on the project, a feasibility study, a full digital diagnostic and plan, or the implementation of that plan may be eligible, with up to 50% of eligible expenses reimbursed. The application must be filed before the engagement begins, approval is not guaranteed and the program ends on March 31, 2027. We can help you assess whether your project qualifies.'
-  }}
-  expertise={{
-    id: 'expertise-complementaire',
-    title: 'Targeted engagements and critical situations',
-    note: 'These engagements can be done at a fixed price or as part of ongoing support.',
-    items: [
-      {
-        icon: 'list-checks',
-        title: 'Core software selection (ERP, CRM)',
-        text: 'A neutral assessment of your needs, requirements, a managed tender and negotiation, shielded from reseller pressure.'
-      },
-      {
-        icon: 'brain-circuit',
-        title: 'Independent selection of AI partners',
-        text: 'An assessment of your data and the most profitable uses of AI, to choose the right partners without buying into unrealistic promises.'
-      },
-      {
-        icon: 'search-check',
-        title: 'Technology assessment before a sale, acquisition or succession',
-        text: 'The real value of digital assets, the stability of systems and what it will take to bring them up to standard, to secure the transaction.'
-      },
-      {
-        icon: 'key-round',
-        title: 'Regaining control from technology dependence',
-        text: 'Recovering access, source code and data, so you keep your freedom of choice with your vendors.'
-      }
-    ]
   }}
   insights={{ title: 'Related insights', keys: ['sme-technology-strategy', 'replatforming-fable'], allLabel: 'Explore all insights' }}
   neutrality={{
@@ -316,4 +225,5 @@ const jsonLd = {
     label: 'Explore the IT Governance Review →',
     href: '/en/services/regulated-finance/'
   }}
+  anchorRedirects={{ '#solutions': '/en/services/custom-software/', '#expertise-complementaire': '/en/services/targeted-engagements/', '#approche': '#facons' }}
 />

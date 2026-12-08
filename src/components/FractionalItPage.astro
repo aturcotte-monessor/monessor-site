@@ -1,0 +1,181 @@
+---
+// Page « Direction TI à temps partagé » / « Fractional IT leadership ».
+// Texte FR validé par Alex le 2026-12-08 (fil Positionnement). Le prix vient après l'explication du modèle.
+import Layout from '../layouts/Layout.astro';
+import PageHero from './PageHero.astro';
+import ContactCta from './ContactCta.astro';
+import Icon from './Icon.astro';
+import { meetingUrl, meetingLabel } from '../utils/tracking';
+
+type IconName = Parameters<typeof Icon>[0]['name'];
+
+interface Props {
+  locale: 'fr' | 'en';
+}
+
+const { locale } = Astro.props;
+const container = 'mx-auto max-w-7xl px-6 lg:px-8';
+
+const t = {
+  fr: {
+    title: 'Direction TI à temps partagé pour PME | Monessor',
+    description: 'Un associé directeur à votre table de direction, au rythme dont vous avez besoin : priorités et budget TI, fournisseurs, projets et cybersécurité. Dès 8 000 $ par mois.',
+    kicker: 'PME',
+    heading: 'Direction TI à temps partagé',
+    lead: 'Au démarrage, les TI ne sont pas une priorité, et c’est normal. En grandissant, elles deviennent un frein ou un avantage. La différence tient à qui les dirige.',
+    sublead: 'Un associé directeur à votre table de direction, au rythme dont vous avez besoin.',
+    when: {
+      title: 'Quand y penser',
+      items: [
+        'Votre responsable TI part ou est débordé.',
+        'Un gros projet démarre : un ERP ou une migration.',
+        'L’entreprise grandit, fusionne ou prépare une vente.',
+        'Un client ou votre assureur exige des preuves en cybersécurité.'
+      ]
+    },
+    scope: {
+      title: 'Ce dont Alex Turcotte répond',
+      text: 'Les priorités et le budget TI, vos fournisseurs et vos services gérés, la conduite des projets, les bases de la cybersécurité et de la Loi 25, et la montée en compétence de votre équipe.'
+    },
+    compare: {
+      title: 'Trois façons d’avoir des TI dirigées',
+      items: [
+        { icon: 'users', title: 'Un directeur TI embauché', text: 'Présent à temps plein, avec un coût à temps plein. Difficile à recruter pour une PME.' },
+        { icon: 'server-cog', title: 'Des services gérés', text: 'Ils font fonctionner vos systèmes, mais ne décident pas de votre stratégie et vendent souvent les produits qu’ils recommandent.' },
+        { icon: 'handshake', title: 'Une direction TI à temps partagé', text: 'L’expérience d’un directeur TI, au rythme dont vous avez besoin, pour une fraction du coût. Aucune commission ni revente.' }
+      ] as { icon: IconName; title: string; text: string }[]
+    },
+    steps: {
+      title: 'Comment ça se déroule',
+      items: [
+        { title: 'Évaluer', text: 'Les premières semaines, ou le Bilan et l’Audit déjà faits.' },
+        { title: 'Piloter', text: 'Environ une journée par semaine, ou plus selon les projets.' },
+        { title: 'Transmettre', text: 'À un directeur TI embauché, à votre équipe interne, ou à un suivi léger de quelques heures par mois.' }
+      ],
+      closing: 'Le but est votre autonomie, pas votre dépendance.'
+    },
+    price: 'Dès 8 000 $ par mois, l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets.',
+    unitText: 'mois'
+  },
+  en: {
+    title: 'Fractional IT leadership for SMEs | Monessor',
+    description: 'A managing partner at your leadership table, at the pace you need: IT priorities and budget, vendors, projects and cybersecurity. From $8,000 a month.',
+    kicker: 'SMEs',
+    heading: 'Fractional IT leadership',
+    lead: 'At the start, IT is not a priority, and that is normal. As you grow, it becomes a brake or an advantage. The difference lies in who leads it.',
+    sublead: 'A managing partner at your leadership table, at the pace you need.',
+    when: {
+      title: 'When to consider it',
+      items: [
+        'Your IT lead is leaving or overstretched.',
+        'A major project is starting: an ERP or a migration.',
+        'The company is growing, merging or preparing a sale.',
+        'A customer or your insurer requires proof of cybersecurity.'
+      ]
+    },
+    scope: {
+      title: 'What Alex Turcotte is accountable for',
+      text: 'IT priorities and budget, your vendors and managed services, project delivery, the basics of cybersecurity and Quebec’s Law 25, and your team’s skills development.'
+    },
+    compare: {
+      title: 'Three ways to have IT led',
+      items: [
+        { icon: 'users', title: 'A hired IT director', text: 'Present full time, at a full-time cost. Hard to recruit for an SME.' },
+        { icon: 'server-cog', title: 'Managed services', text: 'They keep your systems running, but do not set your strategy and often sell the products they recommend.' },
+        { icon: 'handshake', title: 'Fractional IT leadership', text: 'The experience of an IT director, at the pace you need, for a fraction of the cost. No commissions or resale.' }
+      ] as { icon: IconName; title: string; text: string }[]
+    },
+    steps: {
+      title: 'How it works',
+      items: [
+        { title: 'Assess', text: 'The first weeks, or the Health Check and Audit already done.' },
+        { title: 'Lead', text: 'About one day a week, or more depending on projects.' },
+        { title: 'Hand over', text: 'To a hired IT director, to your internal team, or to light follow-up of a few hours a month.' }
+      ],
+      closing: 'The goal is your autonomy, not your dependence.'
+    },
+    price: 'From $8,000 a month, the equivalent of about one day a week, spread according to your needs, your meetings and your projects.',
+    unitText: 'month'
+  }
+}[locale];
+
+const url = locale === 'fr' ? 'https://www.monessor.com/fr/services/direction-ti/' : 'https://www.monessor.com/en/services/fractional-it/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: t.heading,
+  url,
+  provider: { '@id': 'https://www.monessor.com/#organisation' },
+  areaServed: { '@type': 'Country', name: 'Canada' },
+  availableLanguage: ['fr', 'en'],
+  offers: {
+    '@type': 'Offer',
+    priceSpecification: { '@type': 'UnitPriceSpecification', minPrice: 8000, priceCurrency: 'CAD', unitText: t.unitText }
+  }
+};
+---
+
+<Layout locale={locale} title={t.title} description={t.description} meeting="pme">
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <PageHero locale={locale} kicker={t.kicker} title={t.heading} lead={`${t.lead} ${t.sublead}`} />
+
+  <!-- QUAND Y PENSER ET CE DONT ALEX RÉPOND -->
+  <section class="bg-light py-20 text-ink">
+    <div class={`${container} grid gap-12 lg:grid-cols-2`}>
+      <div>
+        <h2 class="home-h2">{t.when.title}</h2>
+        <ul class="mt-6 space-y-4">
+          {t.when.items.map((line) => (
+            <li class="flex gap-3 text-lg leading-relaxed">
+              <span class="mt-3.5 h-px w-4 shrink-0 bg-coral-text" aria-hidden="true"></span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="home-h2">{t.scope.title}</h2>
+        <p class="mt-6 text-lg leading-relaxed">{t.scope.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAISON -->
+  <section class="bg-white py-20 text-ink">
+    <div class={container}>
+      <h2 class="home-h2">{t.compare.title}</h2>
+      <div class="mt-10 grid gap-4 lg:grid-cols-3">
+        {t.compare.items.map((item, index) => (
+          <article class={`rounded-2xl p-6 md:p-8 ${index === 2 ? 'bg-teal text-light' : 'border border-slate-200 bg-light'}`}>
+            <Icon name={item.icon} size={28} class={index === 2 ? 'text-coral' : 'text-teal'} />
+            <h3 class={`mt-4 text-lg font-semibold ${index === 2 ? '' : 'text-teal'}`}>{item.title}</h3>
+            <p class={`mt-2 leading-relaxed ${index === 2 ? 'text-light/90' : ''}`}>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉROULEMENT ET PRIX -->
+  <section class="bg-light py-20 text-ink">
+    <div class={container}>
+      <h2 class="home-h2">{t.steps.title}</h2>
+      <ol class="mt-10 grid gap-4 lg:grid-cols-3">
+        {t.steps.items.map((step, index) => (
+          <li class="rounded-2xl border border-slate-200 bg-white p-6">
+            <p class="font-bold tracking-[0.12em] text-coral-text">{String(index + 1).padStart(2, '0')}</p>
+            <h3 class="home-h3 mt-2">{step.title}</h3>
+            <p class="mt-2 leading-relaxed">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 max-w-4xl text-lg leading-relaxed">{t.steps.closing}</p>
+      <p class="mt-6 max-w-4xl text-lg font-semibold leading-relaxed text-teal">{t.price}</p>
+      <div class="mt-8">
+        <ContactCta href={meetingUrl(locale)} label={meetingLabel(locale)} className="btn" />
+      </div>
+    </div>
+  </section>
+</Layout>
