@@ -235,7 +235,7 @@ const shareImage = `/assets/og/${segment === 'pme' ? (locale === 'fr' ? 'og-pme-
           <span></span>
           <p class="text-center text-lg font-semibold text-teal">{change.withLabel}</p>
         </div>
-        <ul class="mt-6 space-y-6 md:mt-4 md:space-y-3">
+        <ul class="mt-6 space-y-6 md:mt-4 md:grid md:auto-rows-fr md:gap-3 md:space-y-0">
           {change.rows.map((row) => (
             <li class="grid items-stretch gap-2 md:grid-cols-[1fr_3rem_1fr] md:gap-x-2">
               <p class={`flex flex-col justify-center rounded-2xl border border-slate-200 ${alt('change')} px-5 py-4 leading-relaxed md:text-center`}>
