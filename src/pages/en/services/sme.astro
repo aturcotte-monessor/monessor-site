@@ -129,6 +129,7 @@ const jsonLd = {
       'Moving on within 60 days? What you paid is deducted from the next step.'
     ],
     callout: {
+      id: 'avis-cible',
       title: 'Just one question to settle?',
       text: 'An expert view on a specific question, such as an IT vendor, a software choice or a system that worries you? The Targeted IT Review: a two-hour workshop, a focused analysis and a decision brief delivered in 5 to 10 business days, $1,500.'
     },
@@ -155,6 +156,56 @@ const jsonLd = {
         text: 'The most profitable uses of AI and automation, each with its estimated return, then a prioritized plan: where to invest, in what order, and how to support your teams through the change.'
       }
     ]
+  }}
+  journey={{
+    id: 'parcours',
+    title: 'From the first call to what comes next, in four steps',
+    steps: [
+      { title: 'Discovery call', meta: '30 minutes, free', text: 'We clarify your question and what is at stake.' },
+      { title: 'First look', meta: 'Targeted IT Review, IT Health Check or Full IT Audit', text: 'Depending on the scope of the question, from the most targeted to the most complete.', href: '#diagnostic', linkLabel: 'The entry offers ↑' },
+      { title: 'Your priorities', text: 'Clear, costed and ordered choices, presented to your leadership team.' },
+      { title: 'Next steps at your pace', text: 'You are guided, supported, or we do it for you.', href: '#facons', linkLabel: 'Three ways to work together ↓' }
+    ]
+  }}
+  change={{
+    id: 'ce-qui-change',
+    title: 'What changes',
+    withoutLabel: 'Without an independent view',
+    withLabel: 'With Monessor',
+    rows: [
+      { without: 'IT decisions are made in a rush.', with: 'Your priorities for the next 12 months are known.' },
+      { without: 'Your vendors decide for you.', with: 'You choose between costed options.' },
+      { without: 'The IT budget surprises you every quarter.', with: 'The budget is planned, quarter by quarter.' },
+      { without: 'Every project starts from scratch.', with: 'Your advisor already knows your business.' }
+    ]
+  }}
+  ways={{
+    id: 'facons',
+    title: 'After the first look, you set the pace',
+    items: [
+      {
+        title: 'You are guided.',
+        text: 'You stay in control; we settle questions as they come up.',
+        offer: 'Targeted IT Review, $1,500 per question.',
+        links: [{ label: 'The Targeted IT Review ↑', href: '#avis-cible' }]
+      },
+      {
+        title: 'You are supported.',
+        text: 'A managing partner sits with your leadership team, about one day a week, to steer execution and report to you.',
+        offer: 'Fractional IT leadership, from $8,000 a month.',
+        links: [{ label: 'Discuss it on a call', meeting: true }]
+      },
+      {
+        title: 'We do it for you.',
+        text: 'We run the project: vendor selection and arbitration, in 4 to 8 weeks, or a custom software solution, in 2 to 6 weeks.',
+        offer: 'From $15,000, fixed price.',
+        links: [
+          { label: 'Custom software solutions ↓', href: '#solutions' },
+          { label: 'Choosing and arbitrating a core system ↓', href: '#expertise-complementaire' }
+        ]
+      }
+    ],
+    delivery: 'Every engagement is led personally by Alex Turcotte, Managing Partner.'
   }}
   solutions={{
     id: 'solutions',
@@ -222,33 +273,6 @@ const jsonLd = {
       text: 'Your AI strategy is set in the Full IT Audit, which costs out the most profitable uses of AI and places them in a prioritized plan. This offer delivers one item of that plan, or directly removes a friction point you already know.',
       link: { label: 'The Full IT Audit ↑', href: '#diagnostic' }
     }
-  }}
-  path={{
-    id: 'approche',
-    title: 'After the first look: a step-by-step path',
-    intro: 'The Health Check or the Audit sets the direction. A first concrete gain, a custom tool or a vendor selection, produces quick results. Fractional IT leadership is the natural next step, once trust is established.',
-    steps: [
-      {
-        title: 'IT Health Check or Full IT Audit',
-        meta: '2 to 6 weeks · $4,500 or $24,750',
-        text: 'The recommended starting point: the state of your systems, the risks, your priorities and, with the Audit, a costed plan, AI included.'
-      },
-      {
-        title: 'Custom Software Solutions',
-        meta: '2 to 6 weeks · from $15,000',
-        text: 'A tool that removes one specific friction point. It can also be the starting point when the problem is already known.'
-      },
-      {
-        title: 'Vendor selection and arbitration',
-        meta: '4 to 8 weeks · from $15,000',
-        text: 'Neutral requirements, a managed tender, an objective choice and negotiation, free of conflicts of interest.'
-      },
-      {
-        title: 'Fractional IT leadership',
-        meta: 'Monthly · from $8,000 a month',
-        text: 'A seat on your leadership team, about one day a week, to steer execution, guide the teams and report to you.'
-      }
-    ]
   }}
   note={{
     id: 'essor',

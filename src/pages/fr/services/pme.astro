@@ -129,6 +129,7 @@ const jsonLd = {
       'Vous poursuivez dans les 60 jours ? Le montant payé est déduit de l’étape suivante.'
     ],
     callout: {
+      id: 'avis-cible',
       title: 'Une seule question à trancher ?',
       text: 'Un regard d’expert sur une question précise, comme un fournisseur TI, le choix d’un logiciel ou un système qui vous inquiète ? L’Avis ciblé TI : un atelier de deux heures, une analyse ciblée et un sommaire décisionnel livré en 5 à 10 jours ouvrables, 1 500 $.'
     },
@@ -155,6 +156,56 @@ const jsonLd = {
         text: 'Les usages de l’IA et de l’automatisation les plus rentables, chacun avec son rendement estimé, puis un plan priorisé : où investir, dans quel ordre, et comment accompagner vos équipes dans le changement.'
       }
     ]
+  }}
+  journey={{
+    id: 'parcours',
+    title: 'Du premier appel à la suite, en quatre étapes',
+    steps: [
+      { title: 'Appel découverte', meta: '30 minutes, sans frais', text: 'On clarifie votre question et ce qui est en jeu.' },
+      { title: 'Premier regard', meta: 'Avis ciblé TI, Bilan de santé TI ou Audit TI complet', text: 'Selon l’ampleur de la question, de la plus ciblée à la plus complète.', href: '#diagnostic', linkLabel: 'Les offres d’entrée ↑' },
+      { title: 'Vos priorités', text: 'Des choix clairs, chiffrés et ordonnés, présentés à votre direction.' },
+      { title: 'La suite à votre rythme', text: 'Vous êtes guidé, accompagné, ou nous le faisons pour vous.', href: '#facons', linkLabel: 'Trois façons de travailler ensemble ↓' }
+    ]
+  }}
+  change={{
+    id: 'ce-qui-change',
+    title: 'Ce qui change',
+    withoutLabel: 'Sans un regard indépendant',
+    withLabel: 'Avec Monessor',
+    rows: [
+      { without: 'Les décisions TI se prennent dans l’urgence.', with: 'Vos priorités des 12 prochains mois sont connues.' },
+      { without: 'Vos fournisseurs décident à votre place.', with: 'Vous choisissez entre des options chiffrées.' },
+      { without: 'Le budget TI surprend à chaque trimestre.', with: 'Le budget est prévu, trimestre par trimestre.' },
+      { without: 'Chaque projet repart de zéro.', with: 'Votre conseiller connaît déjà votre entreprise.' }
+    ]
+  }}
+  ways={{
+    id: 'facons',
+    title: 'Après le premier regard, vous choisissez le rythme',
+    items: [
+      {
+        title: 'Vous êtes guidé.',
+        text: 'Vous gardez la main ; nous tranchons les questions au fur et à mesure.',
+        offer: 'Avis ciblé TI, 1 500 $ par question.',
+        links: [{ label: 'L’Avis ciblé TI ↑', href: '#avis-cible' }]
+      },
+      {
+        title: 'Vous êtes accompagné.',
+        text: 'Un associé directeur siège avec votre direction, environ une journée par semaine, pour piloter l’exécution et vous rendre des comptes.',
+        offer: 'Direction TI à temps partagé, dès 8 000 $ par mois.',
+        links: [{ label: 'En parler lors d’un appel', meeting: true }]
+      },
+      {
+        title: 'Nous le faisons pour vous.',
+        text: 'Nous menons le projet : sélection et arbitrage des fournisseurs, de 4 à 8 semaines, ou solution logicielle sur mesure, de 2 à 6 semaines.',
+        offer: 'Dès 15 000 $, à prix fixe.',
+        links: [
+          { label: 'Les solutions logicielles sur mesure ↓', href: '#solutions' },
+          { label: 'Le choix et l’arbitrage d’un logiciel central ↓', href: '#expertise-complementaire' }
+        ]
+      }
+    ],
+    delivery: 'Chaque mandat est dirigé personnellement par Alex Turcotte, associé directeur.'
   }}
   solutions={{
     id: 'solutions',
@@ -222,33 +273,6 @@ const jsonLd = {
       text: 'Votre stratégie IA se définit dans l’Audit TI complet, qui chiffre les usages de l’IA les plus rentables et les place dans un plan priorisé. Cette offre en livre un élément, ou règle directement un point de friction que vous connaissez déjà.',
       link: { label: 'L’Audit TI complet ↑', href: '#diagnostic' }
     }
-  }}
-  path={{
-    id: 'approche',
-    title: 'Après le premier regard : une démarche par étapes',
-    intro: 'Le Bilan ou l’Audit fixe la direction. Un premier gain concret, outil sur mesure ou sélection de fournisseurs, produit des résultats rapides. La direction TI à temps partagé en est la suite naturelle, une fois la confiance établie.',
-    steps: [
-      {
-        title: 'Bilan de santé TI ou Audit TI complet',
-        meta: '2 à 6 semaines · 4 500 $ ou 24 750 $',
-        text: 'Le point de départ recommandé : l’état de vos systèmes, les risques, vos priorités et, avec l’Audit, un plan chiffré, IA comprise.'
-      },
-      {
-        title: 'Solutions logicielles sur mesure',
-        meta: '2 à 6 semaines · dès 15 000 $',
-        text: 'Un outil qui règle un point de friction précis. Il peut aussi servir de point de départ quand le problème est déjà connu.'
-      },
-      {
-        title: 'Sélection et arbitrage des fournisseurs',
-        meta: '4 à 8 semaines · dès 15 000 $',
-        text: 'Cahier des charges neutre, conduite de l’appel d’offres, choix objectif et négociation, sans conflit d’intérêts.'
-      },
-      {
-        title: 'Direction TI à temps partagé',
-        meta: 'Mensuel · dès 8 000 $ par mois',
-        text: 'Une présence au comité de direction, environ une journée par semaine, pour piloter l’exécution, encadrer les équipes et vous rendre des comptes.'
-      }
-    ]
   }}
   note={{
     id: 'essor',
