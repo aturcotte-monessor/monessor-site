@@ -1,5 +1,5 @@
 ---
-// Page « Direction TI à temps partagé » / « Fractional IT leadership ».
+// Page « Directeur de la technologie à temps partagé » / « Fractional CTO » (URL /fr/services/direction-ti/, /en/services/fractional-it/).
 // Texte FR validé par Alex le 2026-12-08 (fil Positionnement). Le prix vient après l'explication du modèle.
 import Layout from '../layouts/Layout.astro';
 import PageHero from './PageHero.astro';
@@ -18,18 +18,18 @@ const container = 'mx-auto max-w-7xl px-6 lg:px-8';
 
 const t = {
   fr: {
-    title: 'CTO à temps partagé pour PME : direction TI fractionnelle | Monessor',
-    description: 'Un CTO à temps partagé à votre table de direction : priorités et budget TI, fournisseurs, projets et IA, au rythme de votre PME. Dès 8 000 $ par mois.',
-    aka: 'Aussi appelée CTO à temps partagé ou CTO fractionnel, et parfois CIO virtuel (vCIO) ou directeur TI à temps partiel.',
-    alternateNames: ['CTO à temps partagé', 'CTO fractionnel', 'CIO virtuel', 'vCIO', 'Directeur TI à temps partiel'],
+    title: 'Directeur de la technologie (CTO) à temps partagé pour PME | Monessor',
+    description: 'Un directeur de la technologie à temps partagé à votre table de direction : innovation, priorités et budget TI, fournisseurs, projets et IA, au rythme de votre PME. Dès 8 000 $ par mois.',
+    aka: 'Aussi appelé CTO à temps partagé ou CTO fractionnel. Plus proche d’un VP TI que d’un directeur TI, dont le rôle en PME est surtout opérationnel.',
+    alternateNames: ['CTO à temps partagé', 'CTO fractionnel', 'VP TI à temps partagé', 'CIO virtuel', 'vCIO'],
     kicker: 'PME',
-    heading: 'Direction TI à temps partagé',
+    heading: 'Directeur de la technologie à temps partagé',
     lead: 'Au démarrage, les TI ne sont pas une priorité, et c’est normal. En grandissant, elles deviennent un frein ou un avantage. La différence tient à qui les dirige.',
     sublead: 'Un associé directeur à votre table de direction, au rythme dont vous avez besoin.',
     when: {
       title: 'Quand y penser',
       items: [
-        'Votre responsable TI part ou est débordé.',
+        'Votre directeur TI est absorbé par l’opérationnel et n’a pas le temps de penser à la suite.',
         'Un gros projet démarre : un ERP ou une migration.',
         'L’entreprise grandit, fusionne ou prépare une vente.',
         'Un client ou votre assureur exige des preuves en cybersécurité.'
@@ -37,14 +37,15 @@ const t = {
     },
     scope: {
       title: 'Ce dont Alex Turcotte répond',
-      text: 'Les priorités et le budget TI, vos fournisseurs et vos services gérés, la conduite des projets, les bases de la cybersécurité et de la Loi 25, et la montée en compétence de votre équipe.'
+      text: 'Les priorités et le budget TI, les occasions d’innovation qui réduisent les coûts ou augmentent les revenus, vos fournisseurs et vos services gérés, la conduite des projets, les bases de la cybersécurité et de la Loi 25, et la montée en compétence de votre équipe.'
     },
     compare: {
-      title: 'Trois façons d’avoir des TI dirigées',
+      title: 'Qui dirige vos TI ?',
       items: [
-        { icon: 'users', title: 'Un directeur TI embauché', text: 'Présent à temps plein, avec un coût à temps plein. Difficile à recruter pour une PME.' },
-        { icon: 'server-cog', title: 'Des services gérés', text: 'Ils font fonctionner vos systèmes, mais ne décident pas de votre stratégie et vendent souvent les produits qu’ils recommandent.' },
-        { icon: 'handshake', title: 'Une direction TI à temps partagé', text: 'L’expérience d’un directeur TI, au rythme dont vous avez besoin, pour une fraction du coût. Aucune commission ni revente.' }
+        { icon: 'server-cog', title: 'Un directeur TI', text: 'Indispensable au fonctionnement des systèmes, mais souvent absorbé par les urgences : il reste peu de temps pour évaluer les nouvelles technologies et ce qu’elles peuvent apporter à l’entreprise.' },
+        { icon: 'users', title: 'Un directeur de la technologie embauché', text: 'Présent à temps plein, avec le coût d’un cadre supérieur : salaire, boni et mesures de rétention. Difficile à recruter pour une PME.' },
+        { icon: 'wrench', title: 'Des services gérés', text: 'Ils font fonctionner vos systèmes, mais ne décident pas de votre stratégie et vendent souvent les produits qu’ils recommandent.' },
+        { icon: 'handshake', title: 'Un directeur de la technologie à temps partagé', text: 'L’expérience d’un CTO, au rythme dont vous avez besoin, pour une fraction du coût. Aucune commission ni revente.' }
       ] as { icon: IconName; title: string; text: string }[]
     },
     steps: {
@@ -52,7 +53,7 @@ const t = {
       items: [
         { title: 'Évaluer', text: 'Les premières semaines, ou le Bilan et l’Audit déjà faits.' },
         { title: 'Piloter', text: 'Environ une journée par semaine, ou plus selon les projets.' },
-        { title: 'Transmettre', text: 'À un directeur TI embauché, à votre équipe interne, ou à un suivi léger de quelques heures par mois.' }
+        { title: 'Transmettre', text: 'À un directeur de la technologie embauché, à votre directeur TI et à votre équipe interne, ou à un suivi léger de quelques heures par mois.' }
       ],
       closing: 'Le but est votre autonomie, pas votre dépendance.'
     },
@@ -62,37 +63,41 @@ const t = {
       title: 'Questions fréquentes',
       items: [
         {
-          q: 'Qu’est-ce qu’un CTO à temps partagé ?',
-          a: 'Un dirigeant technologique d’expérience qui siège à votre table de direction sans être un employé à temps plein. Chez Monessor, c’est Alex Turcotte, associé directeur : il fixe avec vous les priorités et le budget TI, encadre vos fournisseurs et pilote les projets, environ une journée par semaine. On parle aussi de CTO fractionnel, de CIO virtuel (vCIO) ou de directeur TI à temps partiel.'
+          q: 'Qu’est-ce qu’un directeur de la technologie (CTO) à temps partagé ?',
+          a: 'Un dirigeant technologique d’expérience qui siège à votre table de direction sans être un employé à temps plein. Chez Monessor, c’est Alex Turcotte, associé directeur : il fixe avec vous les priorités et le budget TI, repère les occasions d’innovation, encadre vos fournisseurs et pilote les projets, environ une journée par semaine. On parle aussi de CTO fractionnel.'
+        },
+        {
+          q: 'Quelle différence entre un directeur TI et un directeur de la technologie ?',
+          a: 'Dans une PME, le directeur TI veille surtout au bon fonctionnement des systèmes, et les urgences lui laissent peu de temps pour la stratégie. Le directeur de la technologie, ou CTO, regarde vers l’avant : quelles technologies peuvent réduire les coûts ou augmenter les revenus, et dans quel ordre investir. Il est plus proche d’un VP TI et peut avoir un directeur TI sous lui.'
         },
         {
           q: 'Quelle différence avec des services gérés ?',
-          a: 'Les services gérés font fonctionner vos systèmes, mais ne décident pas de votre stratégie et vendent souvent les produits qu’ils recommandent. Une direction TI à temps partagé fixe la direction et encadre vos fournisseurs, services gérés compris, sans commission ni revente.'
+          a: 'Les services gérés font fonctionner vos systèmes, mais ne décident pas de votre stratégie et vendent souvent les produits qu’ils recommandent. Un directeur de la technologie à temps partagé fixe la direction et encadre vos fournisseurs, services gérés compris, sans commission ni revente.'
         },
         {
-          q: 'Combien coûte une direction TI à temps partagé ?',
-          a: 'Dès 8 000 $ par mois, l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets : une fraction du coût d’un directeur TI à temps plein.'
+          q: 'Combien coûte un directeur de la technologie à temps partagé ?',
+          a: 'Dès 8 000 $ par mois, l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets : une fraction du coût d’un directeur de la technologie à temps plein, salaire, boni et mesures de rétention compris.'
         },
         {
-          q: 'Quand passer à un directeur TI à temps plein ?',
-          a: 'Quand la charge dépasse durablement ce qu’une présence partielle permet. La dernière phase, « Transmettre », prévoit ce passage : les dossiers sont remis à un directeur TI embauché, à votre équipe interne, ou suivis quelques heures par mois.'
+          q: 'Quand embaucher un directeur de la technologie à temps plein ?',
+          a: 'Quand la charge dépasse durablement ce qu’une présence partielle permet. La dernière phase, « Transmettre », prévoit ce passage : les dossiers sont remis au directeur de la technologie embauché, à votre directeur TI et à votre équipe, ou suivis quelques heures par mois.'
         }
       ]
     }
   },
   en: {
-    title: 'Fractional CTO for SMEs: part-time IT leadership | Monessor',
-    description: 'A fractional CTO at your leadership table: IT priorities and budget, vendors, projects and AI, at your SME’s pace. From $8,000 a month.',
-    aka: 'Also called fractional CTO or part-time CTO, and sometimes virtual CIO (vCIO) or part-time IT director.',
-    alternateNames: ['Fractional CTO', 'Part-time CTO', 'Virtual CIO', 'vCIO', 'Part-time IT director'],
+    title: 'Fractional CTO for SMEs | Monessor',
+    description: 'A fractional CTO at your leadership table: innovation, IT priorities and budget, vendors, projects and AI, at your SME’s pace. From $8,000 a month.',
+    aka: 'Also called a part-time CTO. Closer to a VP of IT than to an IT director, whose role in an SME is mostly operational.',
+    alternateNames: ['Part-time CTO', 'Shared CTO', 'Part-time VP of IT', 'Virtual CIO', 'vCIO'],
     kicker: 'SMEs',
-    heading: 'Fractional IT leadership',
+    heading: 'Fractional CTO',
     lead: 'At the start, IT is not a priority, and that is normal. As you grow, it becomes a brake or an advantage. The difference lies in who leads it.',
     sublead: 'A managing partner at your leadership table, at the pace you need.',
     when: {
       title: 'When to consider it',
       items: [
-        'Your IT lead is leaving or overstretched.',
+        'Your IT director is absorbed by operations and has no time to think ahead.',
         'A major project is starting: an ERP or a migration.',
         'The company is growing, merging or preparing a sale.',
         'A customer or your insurer requires proof of cybersecurity.'
@@ -100,14 +105,15 @@ const t = {
     },
     scope: {
       title: 'What Alex Turcotte is accountable for',
-      text: 'IT priorities and budget, your vendors and managed services, project delivery, the basics of cybersecurity and Quebec’s Law 25, and your team’s skills development.'
+      text: 'IT priorities and budget, innovation opportunities that cut costs or grow revenue, your vendors and managed services, project delivery, the basics of cybersecurity and Quebec’s Law 25, and your team’s skills development.'
     },
     compare: {
-      title: 'Three ways to have IT led',
+      title: 'Who leads your IT?',
       items: [
-        { icon: 'users', title: 'A hired IT director', text: 'Present full time, at a full-time cost. Hard to recruit for an SME.' },
-        { icon: 'server-cog', title: 'Managed services', text: 'They keep your systems running, but do not set your strategy and often sell the products they recommend.' },
-        { icon: 'handshake', title: 'Fractional IT leadership', text: 'The experience of an IT director, at the pace you need, for a fraction of the cost. No commissions or resale.' }
+        { icon: 'server-cog', title: 'An IT director', text: 'Essential to keeping systems running, but often absorbed by urgent issues: little time is left to assess new technologies and what they could bring to the business.' },
+        { icon: 'users', title: 'A hired CTO', text: 'Present full time, at the cost of a senior executive: salary, bonus and retention incentives. Hard to recruit for an SME.' },
+        { icon: 'wrench', title: 'Managed services', text: 'They keep your systems running, but do not set your strategy and often sell the products they recommend.' },
+        { icon: 'handshake', title: 'A fractional CTO', text: 'A CTO’s experience, at the pace you need, for a fraction of the cost. No commissions or resale.' }
       ] as { icon: IconName; title: string; text: string }[]
     },
     steps: {
@@ -115,7 +121,7 @@ const t = {
       items: [
         { title: 'Assess', text: 'The first weeks, or the Health Check and Audit already done.' },
         { title: 'Lead', text: 'About one day a week, or more depending on projects.' },
-        { title: 'Hand over', text: 'To a hired IT director, to your internal team, or to light follow-up of a few hours a month.' }
+        { title: 'Hand over', text: 'To a hired CTO, to your IT director and internal team, or to light follow-up of a few hours a month.' }
       ],
       closing: 'The goal is your autonomy, not your dependence.'
     },
@@ -126,19 +132,23 @@ const t = {
       items: [
         {
           q: 'What is a fractional CTO?',
-          a: 'An experienced technology leader who sits at your leadership table without being a full-time employee. At Monessor, that is Alex Turcotte, Managing Partner: he sets IT priorities and budget with you, oversees your vendors and steers projects, about one day a week. It is also called a part-time CTO, a virtual CIO (vCIO) or a part-time IT director.'
+          a: 'An experienced technology leader who sits at your leadership table without being a full-time employee. At Monessor, that is Alex Turcotte, Managing Partner: he sets IT priorities and budget with you, spots innovation opportunities, oversees your vendors and steers projects, about one day a week. It is also called a part-time CTO.'
+        },
+        {
+          q: 'What is the difference between an IT director and a CTO?',
+          a: 'In an SME, the IT director mostly keeps systems running, and urgent issues leave little time for strategy. The CTO looks ahead: which technologies can cut costs or grow revenue, and in what order to invest. The role is closer to a VP of IT and may have an IT director reporting to it.'
         },
         {
           q: 'How is it different from managed services?',
-          a: 'Managed services keep your systems running, but do not set your strategy and often sell the products they recommend. Fractional IT leadership sets the direction and oversees your vendors, managed services included, with no commissions or resale.'
+          a: 'Managed services keep your systems running, but do not set your strategy and often sell the products they recommend. A fractional CTO sets the direction and oversees your vendors, managed services included, with no commissions or resale.'
         },
         {
-          q: 'How much does fractional IT leadership cost?',
-          a: 'From $8,000 a month, the equivalent of about one day a week, spread according to your needs, your meetings and your projects: a fraction of the cost of a full-time IT director.'
+          q: 'How much does a fractional CTO cost?',
+          a: 'From $8,000 a month, the equivalent of about one day a week, spread according to your needs, your meetings and your projects: a fraction of the cost of a full-time CTO, salary, bonus and retention incentives included.'
         },
         {
-          q: 'When should you move to a full-time IT director?',
-          a: 'When the workload durably exceeds what a part-time presence allows. The last phase, "Hand over", plans for that move: the files go to a hired IT director, to your internal team, or to light follow-up of a few hours a month.'
+          q: 'When should you hire a full-time CTO?',
+          a: 'When the workload durably exceeds what a part-time presence allows. The last phase, "Hand over", plans for that move: the files go to the hired CTO, to your IT director and team, or to light follow-up of a few hours a month.'
         }
       ]
     }
@@ -203,12 +213,12 @@ const jsonLd = {
   <section class="bg-white py-20 text-ink">
     <div class={container}>
       <h2 class="home-h2">{t.compare.title}</h2>
-      <div class="mt-10 grid gap-4 lg:grid-cols-3">
+      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {t.compare.items.map((item, index) => (
-          <article class={`rounded-2xl p-6 md:p-8 ${index === 2 ? 'bg-teal text-light' : 'border border-slate-200 bg-light'}`}>
-            <Icon name={item.icon} size={28} class={index === 2 ? 'text-coral' : 'text-teal'} />
-            <h3 class={`mt-4 text-lg font-semibold ${index === 2 ? '' : 'text-teal'}`}>{item.title}</h3>
-            <p class={`mt-2 leading-relaxed ${index === 2 ? 'text-light/90' : ''}`}>{item.text}</p>
+          <article class={`rounded-2xl p-6 md:p-8 ${index === t.compare.items.length - 1 ? 'bg-teal text-light' : 'border border-slate-200 bg-light'}`}>
+            <Icon name={item.icon} size={28} class={index === t.compare.items.length - 1 ? 'text-coral' : 'text-teal'} />
+            <h3 class={`mt-4 text-lg font-semibold ${index === t.compare.items.length - 1 ? '' : 'text-teal'}`}>{item.title}</h3>
+            <p class={`mt-2 leading-relaxed ${index === t.compare.items.length - 1 ? 'text-light/90' : ''}`}>{item.text}</p>
           </article>
         ))}
       </div>
