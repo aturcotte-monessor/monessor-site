@@ -65,7 +65,8 @@ const t = {
       ],
       closing: 'Le but est votre autonomie, pas votre dépendance.'
     },
-    price: 'Dès 8 000 $ par mois, l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets.',
+    price: 'Dès 8 000 $ par mois pour l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets.',
+    priceMore: { before: 'Un accompagnement plus léger ou par ', link: 'petits mandats ciblés', href: '/fr/services/mandats-cibles/', after: ' est aussi possible.' },
     unitText: 'mois',
     faq: {
       title: 'Questions fréquentes',
@@ -84,7 +85,7 @@ const t = {
         },
         {
           q: 'Combien coûte un directeur de la technologie à temps partagé?',
-          a: 'Dès 8 000 $ par mois, l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets. Embauché à temps plein, un directeur de la technologie coûte plus de 225 000 $ (Robert Half, 2027) par année en salaire de base à l’embauche à Montréal, avant boni, avantages et autres charges pour l’employeur.'
+          a: 'Dès 8 000 $ par mois pour l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets. Un accompagnement plus léger ou par petits mandats ciblés est aussi possible. Embauché à temps plein, un directeur de la technologie coûte plus de 225 000 $ (Robert Half, 2027) par année en salaire de base à l’embauche à Montréal, avant boni, avantages et autres charges pour l’employeur.'
         },
         {
           q: 'Quand embaucher un directeur de la technologie à temps plein?',
@@ -145,7 +146,8 @@ const t = {
       ],
       closing: 'The goal is your autonomy, not your dependence.'
     },
-    price: 'From $8,000 a month, the equivalent of about one day a week, spread according to your needs, your meetings and your projects.',
+    price: 'From $8,000 a month for the equivalent of about one day a week, spread according to your needs, your meetings and your projects.',
+    priceMore: { before: 'Lighter support or ', link: 'small targeted engagements', href: '/en/services/targeted-engagements/', after: ' are also possible.' },
     unitText: 'month',
     faq: {
       title: 'Frequently asked questions',
@@ -164,7 +166,7 @@ const t = {
         },
         {
           q: 'How much does a fractional CTO cost?',
-          a: 'From $8,000 a month, the equivalent of about one day a week, spread according to your needs, your meetings and your projects. Hired full time, a CTO costs more than $225,000 (Robert Half, 2027) a year in base salary at hiring in Montréal, before bonus, benefits and other employer costs.'
+          a: 'From $8,000 a month for the equivalent of about one day a week, spread according to your needs, your meetings and your projects. Lighter support or small targeted engagements are also possible. Hired full time, a CTO costs more than $225,000 (Robert Half, 2027) a year in base salary at hiring in Montréal, before bonus, benefits and other employer costs.'
         },
         {
           q: 'When should you hire a full-time CTO?',
@@ -282,6 +284,7 @@ const jsonLd = {
       </ol>
       <p class="mt-8 max-w-4xl text-lg leading-relaxed">{t.steps.closing}</p>
       <p class="mt-6 max-w-4xl text-lg font-semibold leading-relaxed text-teal">{t.price}</p>
+      <p class="mt-2 max-w-4xl text-lg leading-relaxed">{t.priceMore.before}<a class="font-semibold text-teal underline underline-offset-4" href={t.priceMore.href}>{t.priceMore.link}</a>{t.priceMore.after}</p>
       <div class="mt-8">
         <ContactCta href={meetingUrl(locale)} label={meetingLabel(locale)} className="btn" />
       </div>
