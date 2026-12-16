@@ -21,23 +21,24 @@ const t = {
   fr: {
     title: 'Directeur de la technologie (CTO) à temps partagé pour PME | Monessor',
     description: 'Un directeur de la technologie (CTO) à temps partagé : régler les problèmes d’affaires liés aux TI et choisir les technologies qui rapportent. Dès 8 000 $ par mois.',
-    aka: 'Aussi appelé directeur de la technologie (CTO) à temps partagé. Un rôle plus proche d’un vice-président TI que d’un directeur TI, dont le travail en PME est surtout opérationnel.',
-    alternateNames: ['Directeur de la technologie à temps partagé', 'CTO à temps partagé', 'CTO fractionnel', 'Vice-président TI à temps partagé'],
+    aka: 'Aussi appelé CTO à temps partagé, CTO fractionnel ou CIO virtuel (vCIO).',
+    alternateNames: ['Directeur de la technologie à temps partagé', 'CTO à temps partagé', 'CTO fractionnel', 'Vice-président TI à temps partagé', 'CIO virtuel', 'vCIO', 'Directeur TI à temps partiel'],
     kicker: 'PME',
     heading: 'Directeur de la technologie à temps partagé',
     lead: 'Au démarrage, les TI ne sont pas une priorité, et c’est normal. En grandissant, elles deviennent un frein ou un avantage. La différence tient à qui les dirige.',
-    sublead: 'Un associé directeur aux côtés de votre direction, au rythme dont vous avez besoin.',
+    sublead: 'Un directeur de la technologie d’expérience, environ une journée par semaine, sans le coût d’un cadre à temps plein.',
     when: {
       title: 'Quand y penser',
       items: [
         'Un fournisseur vous déçoit, ou un système ne livre pas sa pleine valeur.',
         'Un projet est en difficulté, ou un gros projet démarre : un ERP ou une migration.',
         'Votre directeur TI est absorbé par l’exploitation et n’a pas le temps d’évaluer les nouvelles technologies.',
-        'L’entreprise grandit, fusionne ou prépare une vente.'
+        'L’entreprise grandit, fusionne ou prépare une vente.',
+        'Un client ou votre assureur exige des preuves en cybersécurité.'
       ]
     },
     missions: {
-      title: 'Deux missions, le concret d’abord',
+      title: 'Deux missions',
       items: [
         { title: 'Régler les problèmes d’affaires liés aux TI', text: 'Un fournisseur qui déçoit, un système qui ne livre pas sa pleine valeur, un projet en difficulté.' },
         { title: 'Choisir les technologies qui rapportent', text: 'Évaluer les nouvelles technologies, l’IA comprise, et ne recommander que celles dont le gain est positif et chiffré.' }
@@ -52,7 +53,7 @@ const t = {
         { icon: 'server-cog', title: 'Directeur TI', question: 'Nos TI sont-elles sécurisées, organisées et dans le budget?', horizon: 'De 3 à 12 mois' },
         { icon: 'compass', title: 'Directeur de la technologie (CTO)', question: 'Qu’est-ce que nos TI devraient régler ou rapporter?', horizon: 'Aujourd’hui et les 12 à 36 prochains mois' }
       ] as { icon: IconName; title: string; question: string; horizon: string }[],
-      cost: 'Embauché, un directeur de la technologie coûte plus de 225 000 $ par année en salaire de base à l’embauche à Montréal, avant le boni. À temps partagé, votre PME obtient la même expérience, au rythme de ses projets.',
+      cost: 'Embauché, un directeur de la technologie coûte plus de 225 000 $ (Robert Half, 2027) par année en salaire de base à l’embauche à Montréal, avant le boni. À temps partagé, votre PME obtient la même expertise, au rythme de ses projets.',
       neutral: 'Aucune commission ni revente : Monessor est de votre côté de la table.'
     },
     steps: {
@@ -78,12 +79,12 @@ const t = {
           a: 'Dans une PME, le directeur TI dirige surtout l’exploitation : infrastructure, équipe, soutien et sécurité. Il répond à la question « Nos TI sont-elles sécurisées, organisées et dans le budget? ». Le directeur de la technologie répond à « Qu’est-ce que nos TI devraient régler ou rapporter? ». Son rôle est plus proche d’un vice-président TI.'
         },
         {
-          q: 'Remplace-t-il le directeur TI ou les services gérés?',
-          a: 'Non, il les complète. Le directeur TI ou le fournisseur de services gérés continue d’assurer l’exploitation et de répondre aux urgences. Le directeur de la technologie à temps partagé prend en charge ce que les urgences empêchent : fixer les priorités avec la direction, évaluer les nouvelles technologies, chiffrer les projets et encadrer les fournisseurs.'
+          q: 'J’ai déjà un directeur TI. Est-ce utile?',
+          a: 'Oui, les deux rôles se complètent. Votre directeur TI garde l’exploitation et les urgences. Le directeur de la technologie à temps partagé prend en charge ce que les urgences empêchent : évaluer les nouvelles technologies, chiffrer les projets et encadrer les fournisseurs. La phase « Transmettre » remet ensuite une partie du rôle à votre directeur TI, ce qui prépare la relève.'
         },
         {
           q: 'Combien coûte un directeur de la technologie à temps partagé?',
-          a: 'Dès 8 000 $ par mois, l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets. Embauché à temps plein, un directeur de la technologie coûte plus de 225 000 $ par année en salaire de base à l’embauche à Montréal, avant le boni.'
+          a: 'Dès 8 000 $ par mois, l’équivalent d’environ une journée par semaine, réparti selon vos besoins, vos rencontres et vos projets. Embauché à temps plein, un directeur de la technologie coûte plus de 225 000 $ (Robert Half, 2027) par année en salaire de base à l’embauche à Montréal, avant le boni.'
         },
         {
           q: 'Quand embaucher un directeur de la technologie à temps plein?',
@@ -100,23 +101,24 @@ const t = {
   en: {
     title: 'Fractional CTO for SMEs | Monessor',
     description: 'A fractional CTO for your SME: fix the business problems tied to IT and choose the technologies that pay off. From $8,000 a month.',
-    aka: 'Also called a part-time CTO. A role closer to a VP of IT than to an IT director, whose work in an SME is mostly operational.',
-    alternateNames: ['Part-time CTO', 'Shared CTO', 'Fractional chief technology officer', 'Part-time VP of IT'],
+    aka: 'Also called a part-time CTO or virtual CIO (vCIO).',
+    alternateNames: ['Part-time CTO', 'Shared CTO', 'Fractional chief technology officer', 'Part-time VP of IT', 'Virtual CIO', 'vCIO', 'Part-time IT director'],
     kicker: 'SMEs',
     heading: 'Fractional CTO',
     lead: 'At the start, IT is not a priority, and that is normal. As you grow, it becomes a brake or an advantage. The difference lies in who leads it.',
-    sublead: 'A managing partner alongside your leadership team, at the pace you need.',
+    sublead: 'An experienced CTO, about one day a week, without the cost of a full-time executive.',
     when: {
       title: 'When to consider it',
       items: [
         'A vendor disappoints you, or a system does not deliver its full value.',
         'A project is in trouble, or a major project is starting: an ERP or a migration.',
         'Your IT director is absorbed by operations and has no time to assess new technologies.',
-        'The company is growing, merging or preparing a sale.'
+        'The company is growing, merging or preparing a sale.',
+        'A customer or your insurer requires proof of cybersecurity.'
       ]
     },
     missions: {
-      title: 'Two missions, the concrete first',
+      title: 'Two missions',
       items: [
         { title: 'Fix the business problems tied to IT', text: 'A vendor that disappoints, a system that does not deliver its full value, a project in trouble.' },
         { title: 'Choose the technologies that pay off', text: 'Assess new technologies, AI included, and recommend only those with a positive, costed gain.' }
@@ -131,7 +133,7 @@ const t = {
         { icon: 'server-cog', title: 'IT director', question: 'Is our IT secure, organized and on budget?', horizon: '3 to 12 months' },
         { icon: 'compass', title: 'Chief technology officer (CTO)', question: 'What should our IT fix or bring in?', horizon: 'Today and the next 12 to 36 months' }
       ] as { icon: IconName; title: string; question: string; horizon: string }[],
-      cost: 'Hired, a CTO costs more than $225,000 a year in base salary at hiring in Montréal, before the bonus. On a fractional basis, your SME gets the same experience, at the pace of its projects.',
+      cost: 'Hired, a CTO costs more than $225,000 (Robert Half, 2027) a year in base salary at hiring in Montréal, before the bonus. On a fractional basis, your SME gets the same expertise, at the pace of its projects.',
       neutral: 'No commissions or resale: Monessor is on your side of the table.'
     },
     steps: {
@@ -157,12 +159,12 @@ const t = {
           a: 'In an SME, the IT director mostly runs operations: infrastructure, team, support and security. The role answers "Is our IT secure, organized and on budget?". The CTO answers "What should our IT fix or bring in?". The role is closer to a VP of IT.'
         },
         {
-          q: 'Does a fractional CTO replace the IT director or managed services?',
-          a: 'No, it complements them. The IT director or managed services provider keeps running operations and handling urgent issues. The fractional CTO takes on what urgent issues crowd out: setting priorities with leadership, assessing new technologies, costing projects and overseeing vendors.'
+          q: 'I already have an IT director. Is it worth it?',
+          a: 'Yes, the two roles complement each other. Your IT director keeps operations and urgent issues. The fractional CTO takes on what urgent issues crowd out: assessing new technologies, costing projects and overseeing vendors. The "Hand over" phase then passes part of the role to your IT director, which prepares succession.'
         },
         {
           q: 'How much does a fractional CTO cost?',
-          a: 'From $8,000 a month, the equivalent of about one day a week, spread according to your needs, your meetings and your projects. Hired full time, a CTO costs more than $225,000 a year in base salary at hiring in Montréal, before the bonus.'
+          a: 'From $8,000 a month, the equivalent of about one day a week, spread according to your needs, your meetings and your projects. Hired full time, a CTO costs more than $225,000 (Robert Half, 2027) a year in base salary at hiring in Montréal, before the bonus.'
         },
         {
           q: 'When should you hire a full-time CTO?',
@@ -209,7 +211,7 @@ const jsonLd = {
   <Fragment slot="head">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
-  <PageHero locale={locale} kicker={t.kicker} title={t.heading} lead={`${t.lead} ${t.sublead}`} note={t.aka} />
+  <PageHero locale={locale} kicker={t.kicker} title={t.heading} lead={t.lead} sublead={t.sublead} note={t.aka} />
 
   <!-- QUAND Y PENSER ET DEUX MISSIONS -->
   <section class="bg-light py-20 text-ink">
