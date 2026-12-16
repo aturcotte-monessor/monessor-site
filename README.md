@@ -43,7 +43,7 @@ Noms d'événements (liste fermée, type `FathomEvent` de `src/utils/tracking.ts
 Règles :
 
 - **Ne jamais renommer un nom déjà en production** : Fathom le compterait comme un nouvel événement et l'historique serait coupé. Ajouter un nom, au besoin, plutôt que d'en modifier un.
-- **Canal = page du clic** (`fathomChannel()`) : `/fr/` et `/en/` → Home ; `/fr/services/pme/` et `/en/services/sme/` → PME ; `/fr/services/finance-reglementee/` et `/en/services/regulated-finance/` → Regulated Finance ; `/fr/services/direction-ti/` et `/en/services/fractional-it/` → Fractional IT ; `/fr/services/solutions-sur-mesure/` et `/en/services/custom-software/` → Custom Software ; `/fr/services/mandats-cibles/` et `/en/services/targeted-engagements/` → Targeted Engagements ; tout le reste → Other. Ni la langue ni la page ne figurent dans le nom.
+- **Canal = page du clic** (`fathomChannel()`) : `/fr/` et `/en/` → Home ; `/fr/services/pme/` et `/en/services/sme/` → PME ; `/fr/services/finance-reglementee/` et `/en/services/regulated-finance/` → Regulated Finance ; `/fr/services/cto-temps-partage/` et `/en/services/fractional-cto/` → Fractional IT ; `/fr/services/solutions-sur-mesure/` et `/en/services/custom-software/` → Custom Software ; `/fr/services/mandats-cibles/` et `/en/services/targeted-engagements/` → Targeted Engagements ; tout le reste → Other. Ni la langue ni la page ne figurent dans le nom.
 - Un seul mécanisme : l'attribut `data-fathom-event` (clics) ou `data-fathom-view` (vues), lu par `public/scripts/main.js`.
 - `?fathom=off` ajouté à n'importe quelle URL du site exclut ce navigateur des statistiques ; `?fathom=on` le réinclut. Le paramètre est retiré de l'adresse et la console confirme le changement.
 

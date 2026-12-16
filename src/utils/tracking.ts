@@ -47,7 +47,7 @@ export function fathomChannel(pathname: string): FathomChannel {
   if (path === '/fr/' || path === '/en/') return 'Home';
   if (path === '/fr/services/pme/' || path === '/en/services/sme/') return 'PME';
   if (path === '/fr/services/finance-reglementee/' || path === '/en/services/regulated-finance/') return 'Regulated Finance';
-  if (path === '/fr/services/direction-ti/' || path === '/en/services/fractional-it/') return 'Fractional IT';
+  if (path === '/fr/services/cto-temps-partage/' || path === '/en/services/fractional-cto/') return 'Fractional IT';
   if (path === '/fr/services/solutions-sur-mesure/' || path === '/en/services/custom-software/') return 'Custom Software';
   if (path === '/fr/services/mandats-cibles/' || path === '/en/services/targeted-engagements/') return 'Targeted Engagements';
   return 'Other';

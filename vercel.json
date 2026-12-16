@@ -21,6 +21,26 @@
       "statusCode": 302
     },
     {
+      "source": "/fr/services/direction-ti",
+      "destination": "/fr/services/cto-temps-partage/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/services/direction-ti/",
+      "destination": "/fr/services/cto-temps-partage/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/fractional-it",
+      "destination": "/en/services/fractional-cto/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/fractional-it/",
+      "destination": "/en/services/fractional-cto/",
+      "statusCode": 301
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "statusCode": 301

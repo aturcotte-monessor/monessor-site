@@ -63,7 +63,7 @@ const STATIC_PAIRS = [
   ['/fr/perspectives/', '/en/insights/'],
   ['/fr/services/pme/', '/en/services/sme/'],
   ['/fr/services/finance-reglementee/', '/en/services/regulated-finance/'],
-  ['/fr/services/direction-ti/', '/en/services/fractional-it/'],
+  ['/fr/services/cto-temps-partage/', '/en/services/fractional-cto/'],
   ['/fr/services/solutions-sur-mesure/', '/en/services/custom-software/'],
   ['/fr/services/mandats-cibles/', '/en/services/targeted-engagements/'],
   ['/fr/approche/', '/en/approach/'],
