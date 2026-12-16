@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from './PageHero.astro';
 import ContactCta from './ContactCta.astro';
 import Icon from './Icon.astro';
+import RelatedInsights from './RelatedInsights.astro';
 import { meetingUrl, meetingLabel } from '../utils/tracking';
 
 type IconName = Parameters<typeof Icon>[0]['name'];
@@ -114,4 +115,5 @@ const jsonLd = {
       </div>
     </div>
   </section>
+  <RelatedInsights locale={locale} keys={['it-leadership-options', 'replatforming-fable']} />
 </Layout>
