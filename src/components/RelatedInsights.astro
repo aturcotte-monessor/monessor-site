@@ -1,0 +1,43 @@
+---
+// Section « Analyses liées » pour les pages de service hors gabarit ServicePage (ex. Solutions, Mandats ciblés).
+import { getCollection } from 'astro:content';
+import InsightCard from './InsightCard.astro';
+import { articleSegments } from '../utils/articleSegments';
+
+interface Props {
+  locale: 'fr' | 'en';
+  /** translationKey des articles, dans l'ordre d'affichage. */
+  keys: string[];
+  class?: string;
+}
+
+const { locale, keys, class: className = 'bg-white' } = Astro.props;
+const all = await getCollection('insights');
+const related = keys
+  .map((key) => all.find((e) => e.data.lang === locale && e.data.translationKey === key))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e));
+const base = locale === 'fr' ? '/fr/perspectives/' : '/en/insights/';
+const t = locale === 'fr'
+  ? { title: 'Analyses liées', all: 'Explorer toutes les analyses' }
+  : { title: 'Related insights', all: 'Explore all insights' };
+---
+
+{related.length > 0 && (
+  <section class={`${className} py-20 text-ink`} id="perspectives">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <h2 class="home-h2">{t.title}</h2>
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        {related.map((entry) => (
+          <InsightCard
+            entry={entry}
+            href={`${base}${entry.id.replace(/^(fr|en)\//, '')}/`}
+            locale={locale}
+            segments={articleSegments(entry, all)}
+            headingLevel={3}
+          />
+        ))}
+      </div>
+      <a class="btn btn--outline-teal mt-8" href={base}>{t.all}</a>
+    </div>
+  </section>
+)}

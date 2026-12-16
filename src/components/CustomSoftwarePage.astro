@@ -3,6 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from './PageHero.astro';
 import SolutionsSection, { type Solutions } from './SolutionsSection.astro';
+import RelatedInsights from './RelatedInsights.astro';
 
 interface Props {
   locale: 'fr' | 'en';
@@ -191,4 +192,5 @@ const jsonLd = {
   </Fragment>
   <PageHero locale={locale} kicker={solutions.kicker} title={solutions.title} lead={solutions.subtitle} />
   <SolutionsSection locale={locale} solutions={solutions} headless />
+  <RelatedInsights locale={locale} keys={['replatforming-fable']} />
 </Layout>
